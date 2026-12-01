@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#173b2c">
+  <title>Website-Vergleich | Krebs Fussbodenbau</title>
+  <style>
+    :root{color-scheme:light;--green:#173b2c;--green2:#24563f;--cream:#f5f4ef;--ink:#202820;--muted:#667168;--line:#dce2dc}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+    header{background:var(--green);color:#fff;padding:42px 22px 36px}header .inner,main{max-width:1180px;margin:auto}
+    .eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#c5d6c9;font-weight:700}
+    h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:10px 0 12px}header p{max-width:720px;color:#e0e9e2;margin:0}
+    main{padding:30px 22px 60px}.intro{margin:0 0 22px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 26px #173b2c0d}
+    .card-head{padding:18px 20px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .version{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;background:#e8efe9;color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.04em}
+    h2{font-size:1.22rem;margin:8px 0 2px}.file{font-size:.82rem;color:var(--muted)}
+    .preview{margin:0 16px;height:340px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#e9ece8;position:relative}
+    .preview iframe{width:1280px;height:900px;border:0;transform:scale(.34);transform-origin:top left;pointer-events:none}
+    .preview:after{content:"";position:absolute;inset:0;background:transparent}
+    .description{padding:15px 20px 20px;color:var(--muted);min-height:94px}
+    .actions{display:flex;gap:10px;padding:0 20px 20px;flex-wrap:wrap}
+    a.button{display:inline-block;text-decoration:none;background:var(--green);color:white;padding:10px 15px;border-radius:8px;font-weight:700;font-size:.9rem}
+    a.secondary{background:#edf1ed;color:var(--green)}
+    .note{margin-top:24px;padding:16px 18px;border-left:4px solid var(--green2);background:#eaf0eb;border-radius:8px;color:#425147}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.85rem}
+    @media(max-width:480px){header{padding:32px 18px}main{padding:22px 14px 42px}.preview{height:250px}.preview iframe{transform:scale(.25)}}
+  </style>
+</head>
+<body>
+  <header><div class="inner">
+    <div class="eyebrow">Krebs Fussbodenbau · Website-Entwürfe</div>
+    <h1>Die drei Website-Versionen im Vergleich</h1>
+    <p>Hier können Sie die bisherige Website, die ältere Originalversion und den überarbeiteten Vorschlag direkt miteinander vergleichen.</p>
+  </div></header>
+  <main>
+    <p class="intro">Die Vorschaufenster zeigen die jeweilige Seite direkt. Über „Seite vollständig öffnen“ lässt sie sich separat und in voller Größe ansehen.</p>
+    <section class="grid" aria-label="Website-Versionen">
+      <article class="card">
+        <div class="card-head"><div><span class="version">V1 · AKTUELL</span><h2>Aktuelle Startseite</h2><div class="file">index.html</div></div></div>
+        <div class="preview"><iframe src="./index.html" title="Vorschau der aktuellen Startseite" loading="lazy"></iframe></div>
+        <div class="description">Die derzeitige Startseite im Hauptverzeichnis. Sie dient als Vergleichsbasis und bleibt unverändert.</div>
+        <div class="actions"><a class="button" href="./index.html" target="_blank" rel="noopener">Seite vollständig öffnen</a></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><span class="version">V2 · NEUER VORSCHLAG</span><h2>Überarbeitete Startseite</h2><div class="file">start.html</div></div></div>
+        <div class="preview"><iframe src="./start.html" title="Vorschau der überarbeiteten Startseite" loading="lazy"></iframe></div>
+        <div class="description">Der neue Vorschlag mit erweiterten Leistungsangaben, Ausstellungshinweis, Materialübersicht und dem Slogan „weil wir alle drauf stehen“.</div>
+        <div class="actions"><a class="button" href="./start.html" target="_blank" rel="noopener">Seite vollständig öffnen</a></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><div><span class="version">ORIGINAL · BACKUP</span><h2>Ursprüngliche Website</h2><div class="file">index.backup.html</div></div></div>
+        <div class="preview"><iframe src="./index.backup.html" title="Vorschau der ursprünglichen Website" loading="lazy"></iframe></div>
+        <div class="description">Die gesicherte ältere Originalfassung. Sie bleibt als Referenz erhalten und wird nicht als aktuelle Version verwendet.</div>
+        <div class="actions"><a class="button secondary" href="./index.backup.html" target="_blank" rel="noopener">Originalseite öffnen</a></div>
+      </article>
+    </section>
+    <div class="note"><strong>Hinweis:</strong> Diese Vergleichsseite ist eine eigenständige Übersicht. Sie ersetzt keine der drei Seiten und ändert weder index.html noch start.html oder index.backup.html.</div>
+  </main>
+  <footer>Krebs Fussbodenbau · Interne Website-Vorschau</footer>
+</body>
+</html>
