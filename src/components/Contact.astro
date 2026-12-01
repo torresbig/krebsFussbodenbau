@@ -1,0 +1,41 @@
+---
+/** Contact: separater Seitenbereich; vorhandenes Markup und CSS-Klassen bleiben erhalten. */
+---
+<section class="contact section-light" id="kontakt">
+      <div class="wrap contact-grid">
+        <div class="contact-copy reveal"><p class="eyebrow">06 / Kontakt</p><h2>Ihr Projekt<br><span>beginnt hier.</span></h2><p>Sie haben einen Raum, eine Idee oder eine Frage? Wir freuen uns darauf, von Ihnen zu hören.</p><div class="contact-details"><div><span>RUFEN SIE UNS AN</span><a href="tel:067643646">06764 – 3646 ↗</a></div><div><span>SCHREIBEN SIE UNS</span><a href="mailto:info@krebs-fussbodenbau.de">info@krebs-fussbodenbau.de ↗</a></div><div><span>BESUCHEN SIE UNS</span><p>Am Fischlerbach 29<br>55494 Rheinböllen</p><a class="route-link" href="https://maps.google.de/maps?q=Am+Fischlerbach+29,+55494+Rheinb%C3%B6llen" target="_blank" rel="noopener noreferrer">Route planen ↗</a></div></div></div>
+        <div class="form-card">
+          <form id="request-form" novalidate>
+            <div class="form-top"><span>IHRE PROJEKTANFRAGE</span><span id="step-counter" aria-live="polite">SCHRITT 1 / 5</span></div>
+            <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+            <fieldset class="form-step"><legend>Was haben Sie vor?</legend><p>Wählen Sie, was am besten passt.</p><div class="choices">
+              <label><input type="radio" name="bedarf" value="Estricharbeiten" required><span>Estricharbeiten <b>↗</b></span></label>
+              <label><input type="radio" name="bedarf" value="Bodenbeläge"><span>Bodenbeläge <b>↗</b></span></label>
+              <label><input type="radio" name="bedarf" value="Komplettprojekt"><span>Komplettprojekt <b>↗</b></span></label>
+              <label><input type="radio" name="bedarf" value="Sonstiges"><span>Sonstiges <b>↗</b></span></label>
+            </div></fieldset>
+            <fieldset class="form-step" hidden><legend>Um welches Objekt geht es?</legend><p>Wählen Sie eine passende Beschreibung.</p><div class="choices">
+              <label><input type="radio" name="objekt" value="Neubau" required><span>Neubau <b>↗</b></span></label>
+              <label><input type="radio" name="objekt" value="Sanierung"><span>Sanierung <b>↗</b></span></label>
+              <label><input type="radio" name="objekt" value="Gewerbe"><span>Gewerbe <b>↗</b></span></label>
+              <label><input type="radio" name="objekt" value="Privat"><span>Privat <b>↗</b></span></label>
+            </div></fieldset>
+            <fieldset class="form-step" hidden><legend>Erzählen Sie uns mehr.</legend><p>Diese Angaben sind freiwillig.</p><div class="fields">
+              <label>Gewünschte Leistung<input name="leistung" type="text" maxlength="150" placeholder="z. B. Vinylboden"></label>
+              <label>Ungefähre Fläche in m²<input name="flaeche" type="number" min="1" max="1000000" placeholder="z. B. 80"></label>
+              <label>Gewünschter Zeitraum<input name="zeitraum" type="text" maxlength="150" placeholder="z. B. Frühjahr"></label>
+              <label>Weitere Informationen<textarea name="details" maxlength="1500" rows="3" placeholder="Was sollten wir noch wissen?"></textarea></label>
+            </div></fieldset>
+            <fieldset class="form-step" hidden><legend>Wie erreichen wir Sie?</legend><p>Mit * gekennzeichnete Felder sind erforderlich.</p><div class="fields">
+              <label>Name *<input name="name" autocomplete="name" required maxlength="150"></label>
+              <label>Telefonnummer<input name="telefon" type="tel" autocomplete="tel" maxlength="50"></label>
+              <label>E-Mail-Adresse *<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+              <label>Ihre Nachricht<textarea name="nachricht" maxlength="1500" rows="3"></textarea></label>
+            </div></fieldset>
+            <fieldset class="form-step" hidden><legend>Alles auf einen Blick.</legend><p>Prüfen Sie Ihre Angaben, bevor Sie den E-Mail-Entwurf öffnen.</p><dl id="summary" class="summary"></dl><p class="form-note">Es öffnet sich Ihr E-Mail-Programm. Bitte senden Sie die vorbereitete Nachricht dort selbst ab. Ohne eingerichtetes E-Mail-Programm schreiben Sie uns direkt an <a href="mailto:info@krebs-fussbodenbau.de">info@krebs-fussbodenbau.de</a>.</p></fieldset>
+            <div class="form-actions"><button class="button button-back" id="form-back" type="button" hidden>← Zurück</button><button class="button button-accent" id="form-next" type="button">Weiter <span aria-hidden="true">→</span></button><button class="button button-accent" id="form-email" type="submit" hidden>E-Mail-Entwurf öffnen <span aria-hidden="true">↗</span></button></div>
+          </form>
+          <noscript><p>Für die Projektanfrage benötigen Sie JavaScript. Alternativ schreiben Sie direkt an <a href="mailto:info@krebs-fussbodenbau.de">info@krebs-fussbodenbau.de</a> oder rufen Sie uns an.</p></noscript>
+        </div>
+      </div>
+    </section>
