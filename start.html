@@ -4,67 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#173b2c">
-  <title>Website-Übersicht | Krebs Fussbodenbau</title>
+  <meta name="theme-color" content="#263b31">
+  <title>Website-Entwürfe | Krebs Fussbodenbau</title>
   <style>
-    :root{color-scheme:light;--green:#173b2c;--green2:#24563f;--cream:#f5f4ef;--ink:#202820;--muted:#667168;--line:#dce2dc}
+    :root{--forest:#263b31;--forest2:#1c2b24;--paper:#f3f2ec;--ink:#252c27;--muted:#69716a;--line:#d9ded6;--moss:#697c61}
     *{box-sizing:border-box}
-    body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
-    header{background:var(--green);color:#fff;padding:44px 22px 38px}
-    header .inner,main{max-width:1240px;margin:auto}
-    .eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:#c5d6c9;font-weight:700}
-    h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:10px 0 12px}
-    header p{max-width:780px;color:#e0e9e2;margin:0}
-    main{padding:32px 22px 60px}
-    .intro{margin:0 0 24px;color:var(--muted)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 8px 26px #173b2c0d;display:flex;flex-direction:column}
-    .card-head{padding:18px 20px 12px}
-    .version{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;background:#e8efe9;color:var(--green);font-size:.76rem;font-weight:800;letter-spacing:.04em}
-    h2{font-size:1.22rem;margin:9px 0 2px}
-    .file{font-size:.82rem;color:var(--muted)}
-    .preview{margin:0 16px;height:340px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#e9ece8;position:relative}
-    .preview iframe{width:1280px;height:1000px;border:0;transform:scale(.34);transform-origin:top left;pointer-events:none}
-    .preview:after{content:"";position:absolute;inset:0;background:transparent}
-    .description{padding:15px 20px 18px;color:var(--muted);flex:1}
-    .actions{display:flex;gap:10px;padding:0 20px 20px;flex-wrap:wrap}
-    a.button{display:inline-block;text-decoration:none;background:var(--green);color:white;padding:10px 15px;border-radius:8px;font-weight:700;font-size:.9rem}
-    a.button:hover{background:var(--green2)}
-    .note{margin-top:26px;padding:16px 18px;border-left:4px solid var(--green2);background:#eaf0eb;border-radius:8px;color:#425147}
-    footer{text-align:center;padding:22px;color:var(--muted);font-size:.85rem}
-    @media(max-width:480px){header{padding:32px 18px}main{padding:22px 14px 42px}.preview{height:250px}.preview iframe{transform:scale(.25)}}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Arial,Helvetica,sans-serif}
+    header{padding:52px 24px 44px;background:var(--forest);color:#fff}
+    header .inner,main{width:min(100% - 48px,1320px);margin:auto}
+    .eyebrow{margin:0 0 12px;color:#cbd6c8;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    h1{max-width:780px;margin:0 0 14px;font-size:clamp(34px,5vw,62px);font-weight:500;letter-spacing:-.05em;line-height:1.04}
+    header p{max-width:760px;margin:0;color:#e0e7de}
+    main{padding:34px 0 64px}
+    .intro{margin:0 0 25px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .card{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 12px 35px #2035280c}
+    .card.featured{border:2px solid var(--moss)}
+    .card-head{padding:20px 22px 14px}
+    .version{display:inline-block;padding:5px 9px;background:#e6ece3;color:var(--forest);font-size:10px;font-weight:800;letter-spacing:.09em}
+    .featured .version{background:var(--forest);color:#fff}
+    h2{margin:12px 0 2px;font-size:21px;letter-spacing:-.025em}
+    .file{color:var(--muted);font-size:12px}
+    .preview{position:relative;height:360px;margin:0 16px;overflow:hidden;border:1px solid var(--line);background:#e8ebe4}
+    .preview iframe{width:1440px;height:1100px;border:0;transform:scale(.34);transform-origin:top left;pointer-events:none}
+    .preview:after{position:absolute;inset:0;content:""}
+    .description{flex:1;padding:16px 22px;color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 22px 22px}
+    .button{display:inline-block;padding:11px 16px;background:var(--forest);color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+    .button:hover{background:var(--moss)}
+    .note{margin-top:26px;padding:17px 19px;border-left:3px solid var(--moss);background:#e7ece5;color:#465449;font-size:13px}
+    footer{padding:22px;text-align:center;color:var(--muted);font-size:11px}
+    @media(max-width:760px){header{padding:36px 0}header .inner,main{width:min(100% - 32px,1320px)}.grid{grid-template-columns:1fr}.preview{height:300px}.preview iframe{transform:scale(.27)}}
   </style>
 </head>
 <body>
   <header><div class="inner">
-    <div class="eyebrow">Krebs Fussbodenbau · Website-Übersicht</div>
-    <h1>Alle Website-Versionen auf einen Blick</h1>
-    <p>Hier können Sie die drei vorhandenen Startseiten direkt vergleichen. Jede Vorschau zeigt die jeweilige Originaldatei. Über den Link lässt sich die Seite vollständig und separat öffnen.</p>
+    <p class="eyebrow">Krebs Fussbodenbau · interne Designübersicht</p>
+    <h1>Vier Entwürfe.<br>Ein direkter Vergleich.</h1>
+    <p>Alle Versionen lassen sich hier in einer echten Seitenvorschau vergleichen und separat öffnen. Die Original- und bisherigen Entwürfe bleiben unverändert.</p>
   </div></header>
   <main>
-    <p class="intro">Die Vorschaufenster sind verkleinerte Seitenansichten – keine nachgebauten Musterbilder. So sehen Sie direkt, wie die jeweilige Website tatsächlich aufgebaut ist.</p>
-    <section class="grid" aria-label="Website-Versionen">
+    <p class="intro">Die Vorschaufenster zeigen die jeweiligen HTML-Dateien direkt – keine nachgebauten Mockups. Für den vollständigen Eindruck öffnen Sie die gewünschte Version separat.</p>
+    <section class="grid" aria-label="Website-Entwürfe">
+      <article class="card featured">
+        <div class="card-head"><span class="version">V3 · NEUER ENTWURF</span><h2>Handwerk, das trägt.</h2><div class="file">index-v3.html</div></div>
+        <div class="preview"><iframe src="./index-v3.html" title="Vorschau des neuen dritten Website-Entwurfs" loading="lazy"></iframe></div>
+        <div class="description">Komplett neu gestaltete Website mit eigenständiger Bildsprache, klarer Typografie, Leistungen, Projektbeispielen, Galerie, Region und Kontakt.</div>
+        <div class="actions"><a class="button" href="./index-v3.html" target="_blank" rel="noopener">V3 vollständig öffnen ↗</a></div>
+      </article>
       <article class="card">
-        <div class="card-head"><span class="version">V1 · AKTUELL</span><h2>Aktuelle Website</h2><div class="file">index.html</div></div>
-        <div class="preview"><iframe src="./index.html" title="Vorschau der aktuellen Website" loading="lazy"></iframe></div>
-        <div class="description">Die derzeitige Startseite im Hauptverzeichnis. Sie bleibt unverändert und dient als aktuelle Vergleichsbasis.</div>
-        <div class="actions"><a class="button" href="./index.html" target="_blank" rel="noopener">V1 vollständig öffnen</a></div>
+        <div class="card-head"><span class="version">V2 · INHALTLICHE BASIS</span><h2>Neue Website</h2><div class="file">index-neu.html</div></div>
+        <div class="preview"><iframe src="./index-neu.html" title="Vorschau der zweiten Website-Version" loading="lazy"></iframe></div>
+        <div class="description">Die zuletzt gemeinsam aktualisierte Fassung mit Ausstellungshinweis, erweitertem Leistungsspektrum, Projektgrößen und Galerie.</div>
+        <div class="actions"><a class="button" href="./index-neu.html" target="_blank" rel="noopener">V2 vollständig öffnen ↗</a></div>
+      </article>
+      <article class="card">
+        <div class="card-head"><span class="version">V1 · BISHER AKTUELL</span><h2>Aktuelle Website</h2><div class="file">index.html</div></div>
+        <div class="preview"><iframe src="./index.html" title="Vorschau der bisherigen Website" loading="lazy"></iframe></div>
+        <div class="description">Die bisherige Startseite im Hauptverzeichnis. Sie bleibt als Vergleichsbasis erhalten.</div>
+        <div class="actions"><a class="button" href="./index.html" target="_blank" rel="noopener">V1 vollständig öffnen ↗</a></div>
       </article>
       <article class="card">
         <div class="card-head"><span class="version">ORIGINAL · BACKUP</span><h2>Ältere Website</h2><div class="file">index.backup.html</div></div>
-        <div class="preview"><iframe src="./index.backup.html" title="Vorschau der älteren Backup-Website" loading="lazy"></iframe></div>
-        <div class="description">Die ältere, separat gesicherte Version. Sie bleibt als Referenz erhalten und wird nicht als aktuelle Website verwendet.</div>
-        <div class="actions"><a class="button" href="./index.backup.html" target="_blank" rel="noopener">Backup vollständig öffnen</a></div>
-      </article>
-      <article class="card">
-        <div class="card-head"><span class="version">V2 · NEU</span><h2>Neue Website</h2><div class="file">index-neu.html</div></div>
-        <div class="preview"><iframe src="./index-neu.html" title="Vorschau der neuen Website" loading="lazy"></iframe></div>
-        <div class="description">Der überarbeitete Vorschlag mit aktualisierten Texten, erweitertem Leistungsspektrum, Ausstellungshinweis und dem Slogan „Weil wir alle drauf stehen.“</div>
-        <div class="actions"><a class="button" href="./index-neu.html" target="_blank" rel="noopener">V2 vollständig öffnen</a></div>
+        <div class="preview"><iframe src="./index.backup.html" title="Vorschau der ursprünglichen Backup-Website" loading="lazy"></iframe></div>
+        <div class="description">Die ältere Originalfassung als Referenz. Auch diese Datei wird nicht verändert.</div>
+        <div class="actions"><a class="button" href="./index.backup.html" target="_blank" rel="noopener">Original vollständig öffnen ↗</a></div>
       </article>
     </section>
-    <div class="note"><strong>Wichtig:</strong> Diese Übersichtsseite ist nur zur Ansicht und zum Vergleich gedacht. Sie ersetzt keine der drei Website-Dateien. Die aktuelle index.html und die ältere index.backup.html werden nicht verändert.</div>
+    <div class="note"><strong>Hinweis:</strong> V3 ist ein eigenständiger Entwurf und noch nicht als produktive Hauptseite geschaltet. Die bisherigen Versionen bleiben unverändert. Die V3-Seite ist derzeit bewusst von der Suchmaschinenindexierung ausgeschlossen.</div>
   </main>
-  <footer>Krebs Fussbodenbau · Interne Website-Vorschau</footer>
+  <footer>Krebs Fussbodenbau GmbH · Interne Website-Vorschau</footer>
 </body>
 </html>
