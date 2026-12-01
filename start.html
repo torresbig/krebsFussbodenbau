@@ -92,7 +92,19 @@
         <div class="actions"><a class="button" href="https://krebs-fussbodenbau.de/" target="_blank" rel="noopener">Alte Website öffnen</a><a class="button" href="https://web.archive.org/web/*/https://krebs-fussbodenbau.de/" target="_blank" rel="noopener">Im Webarchiv suchen</a></div>
       </article>
     </section>
-    <div class="note"><strong>Hinweis:</strong> V4 ist der neueste, eigenständige Entwurf und noch nicht als produktive Hauptseite geschaltet. Die bisherigen Versionen bleiben unverändert. Die V3-Seite ist derzeit bewusst von der Suchmaschinenindexierung ausgeschlossen.</div>
+    <div class="note"><strong>SEO-Status:</strong> V3 und V4 sind für einen späteren Livegang vorbereitet: Seitentitel, Meta-Description, Social-Media-Vorschau, Canonical-URL und strukturierte Unternehmensdaten sind hinterlegt. Beide Entwürfe bleiben bis zur Freigabe bewusst auf <code>noindex, nofollow</code>, damit Suchmaschinen sie nicht vorzeitig aufnehmen.</div>
+    <div class="note"><strong>Vor dem Livegang unbedingt erledigen – egal ob V3 oder V4:</strong>
+      <ol>
+        <li>Gewählte Version als <code>index.html</code> veröffentlichen und die bisherige Startseite sichern.</li>
+        <li><code>noindex, nofollow</code> entfernen und den Canonical-Verweis auf die endgültige Hauptdomain prüfen.</li>
+        <li>Open-Graph-/Twitter-Daten und ein geeignetes Freigabebild (idealerweise 1200 × 630 px) kontrollieren.</li>
+        <li><code>robots.txt</code> und <code>sitemap.xml</code> anlegen bzw. aktualisieren und die Sitemap bei Google Search Console einreichen.</li>
+        <li>Google Search Console: Domain prüfen, Sitemap senden und URL-Prüfung/Indexierung der Startseite anstoßen.</li>
+        <li>Weiterleitungen, interne Links, Kontaktformular, Telefonnummer und mobile Darstellung live testen.</li>
+        <li>Strukturierte Unternehmensdaten mit Googles Rich-Results-Test und Schema Markup Validator prüfen.</li>
+      </ol>
+      <strong>Wichtig:</strong> Erst nach diesen Punkten ist die Seite für die Indexierung freigegeben. Die Checkliste bleibt hier sichtbar, damit sie beim Umschalten nicht untergeht.
+    </div>
   </main>
   <footer>Krebs Fussbodenbau GmbH · Interne Website-Vorschau</footer>
 </body>
