@@ -366,10 +366,10 @@
           <p>Echte Projektaufnahmen aus unterschiedlichen Räumen und Einsatzbereichen.</p>
         </div>
         <div class="gallery-grid" id="gallery">
-          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_3891.jpg" data-alt="Heller Boden in einem modernen Wohnraum"><img src="img/new/optimized/IMG_3891.jpg" alt="Heller Boden in einem modernen Wohnraum" loading="lazy"><span class="gallery-label">WOHNRÄUME <b></b></span></button>
-          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_2398.jpg" data-alt="Boden in Fischgrätoptik"><img src="img/new/optimized/IMG_2398.jpg" alt="Boden in Fischgrätoptik" loading="lazy"><span class="gallery-label">DETAILS <b></b></span></button>
-          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_3994.jpg" data-alt="Bodenbelag in einem Gastraum"><img src="img/new/optimized/IMG_3994.jpg" alt="Bodenbelag in einem Gastraum" loading="lazy"><span class="gallery-label">GEWERBE <b></b></span></button>
-          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_1839.jpg" data-alt="Heller Boden in einem Wohnbereich"><img src="img/new/optimized/IMG_1839.jpg" alt="Heller Boden in einem Wohnbereich" loading="lazy"><span class="gallery-label">BÖDEN ZUM LEBEN <b></b></span></button>
+          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_3891.jpg" data-alt="Heller Boden in einem modernen Wohnraum"><img src="img/new/optimized/IMG_3891.jpg" alt="Heller Boden in einem modernen Wohnraum" loading="lazy"><span class="gallery-label">WOHNRÄUME </span></button>
+          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_2398.jpg" data-alt="Boden in Fischgrätoptik"><img src="img/new/optimized/IMG_2398.jpg" alt="Boden in Fischgrätoptik" loading="lazy"><span class="gallery-label">DETAILS </span></button>
+          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_3994.jpg" data-alt="Bodenbelag in einem Gastraum"><img src="img/new/optimized/IMG_3994.jpg" alt="Bodenbelag in einem Gastraum" loading="lazy"><span class="gallery-label">GEWERBE </span></button>
+          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_1839.jpg" data-alt="Heller Boden in einem Wohnbereich"><img src="img/new/optimized/IMG_1839.jpg" alt="Heller Boden in einem Wohnbereich" loading="lazy"><span class="gallery-label">BÖDEN ZUM LEBEN </span></button>
         </div>
         <div class="gallery-controls"><p id="gallery-count">4 ausgewählte Projektbilder</p><button class="gallery-more" id="gallery-more" type="button">Weitere Projektbilder laden </button></div>
       </div>
@@ -486,7 +486,7 @@
           item.type='button';item.className='gallery-item';
           item.dataset.src='img/new/optimized/'+photos[i][0]+'.jpg';item.dataset.alt=photos[i][1];
           const image=document.createElement('img');image.src=item.dataset.src;image.alt=photos[i][1];image.loading='lazy';image.width=900;image.height=650;
-          const label=document.createElement('span');label.className='gallery-label';label.innerHTML='<span></span><b aria-hidden="true"></b>';label.firstElementChild.textContent=photos[i][1].toUpperCase();
+          const label=document.createElement('span');label.className='gallery-label';label.innerHTML='<span></span>';label.firstElementChild.textContent=photos[i][1].toUpperCase();
           item.append(image,label);gallery.append(item);
         }
         shown=end;count.textContent=shown+' von '+photos.length+' Projektbildern';
@@ -528,8 +528,7 @@
           '',
           'Nachricht:',
           (data.get('message')||'')
-        ].join('\r
-');
+        ].join('\\r\\n');
         const subject='Projektanfrage über die Website';
         document.getElementById('form-status').textContent='Ihr E-Mail-Programm sollte sich jetzt mit Ihrer vorbereiteten Anfrage öffnen.';
         window.location.href='mailto:info@krebs-fussbodenbau.de?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
