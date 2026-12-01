@@ -1,0 +1,83 @@
+---
+/** Gemeinsames HTML-Grundgerüst. Die Live-index.html bleibt unabhängig. */
+const { title = "Krebs Fussbodenbau GmbH | Böden mit Substanz",
+ description = "Bodenbeläge, Estricharbeiten, Bautrocknung und Geräteverleih in Rheinböllen und Umgebung." } = Astro.props;
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#161816">
+  <title>{title}</title>
+  <link rel="canonical" href="https://krebs-fussbodenbau.de/start.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Krebs Fussbodenbau GmbH">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content="https://krebs-fussbodenbau.de/start.html">
+  <link rel="icon" href="/img/logo/krebs_gruen.png">
+  <link rel="stylesheet" href="/style.css?v=8">
+  <style>
+/* Farbfolge nach dem Rubriken-Umzug anpassen (nur index.html, Override auf style.css):
+       Hero bleibt dunkles Cover (Anker). Danach streng abwechselnd hell/dunkel,
+       damit keine zwei benachbarten Abschnitte denselben Ton tragen –
+       mehr Abwechslung als die ursprüngliche D D D L L L L D-Folge.
+       Kontakt + Footer schließen als eine dunkle Bande ab.
+       Die Textfarben der umgeflippten Abschnitte werden jeweils mit angepasst. */
+    /* #ueber-uns → hell (helles Raumfoto, Werte-Kacheln werden nach unten abgebildet) */
+    #ueber-uns{background:var(--light);color:var(--ink)}
+    #ueber-uns .about-copy>p:not(.eyebrow){color:var(--ink)}
+    #ueber-uns .about-copy h2{color:var(--ink)}
+    #ueber-uns .about-copy h2 span{color:var(--ink)}
+    #ueber-uns .values{border-color:var(--line)}
+    #ueber-uns .values span{color:var(--accent)}
+    #ueber-uns .values h3{color:var(--ink)}
+    #ueber-uns .values p{color:var(--ink)}
+    #ueber-uns .button-outline{color:var(--ink);border-color:var(--line);background:#fff}
+    #ueber-uns .button-outline:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+    /* #referenzen → dunkel (stimmungsvolle Galerie-Wand, Karten bleiben hell) */
+    #referenzen{background:var(--dark);color:#f4f4ef}
+    #referenzen .eyebrow{color:#c9b991}
+    #referenzen .section-heading h2{color:#f4f4ef}
+    #referenzen .section-heading h2 span{color:#b4b8af}
+    #referenzen .section-heading>p{color:#b4b8af}
+    /* #kontakt → dunkel (weiße Form-Kartehebt sich, schließt als Bande mit Footer) */
+    #kontakt .eyebrow{color:#c9b991}
+    #kontakt .contact-copy h2{color:#f4f4ef}
+    #kontakt .contact-copy h2 span{color:#b4b8af}
+    #kontakt{background:var(--dark);color:#f4f4ef}
+    #kontakt .contact-copy>p:not(.eyebrow){color:#b4b8af}
+    #kontakt .contact-details span{color:#b4b8af}
+    #kontakt .contact-details a{color:#f4f4ef}
+    #kontakt .contact-details p{color:#f4f4ef}
+    #kontakt .contact-details .route-link{color:#c9b991}
+    /* Form-Karte bleibt weiß, ihre Texte müssen aber dunkel sein (erben sonst das #f4f4ef von .contact) */
+    #kontakt .form-card{color:var(--ink)}
+    /* Einzugsgebiet: kühles Sage (#e5e7df) → warme Creme, wie alle Light-Sections */
+    .service-area{background:var(--light)}
+    /* Referenzen-Galerie: der „Weitere Bilder“-Button ist auf dem dunklen Grund (#1d201d) unsichtbar */
+    #referenzen .gallery-more{background:#e6e6df;color:#292b25}
+    #referenzen .gallery-more:hover{background:var(--accent);color:#fff}
+  </style>
+  <script is:inline src="/site.js?v=8" defer></script>
+  <noscript><style>#request-form{display:none}.gallery-item{pointer-events:none}</style></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Krebs Fussbodenbau GmbH",
+    "url": "https://krebs-fussbodenbau.de/",
+    "telephone": "+49 6764 3646",
+    "email": "info@krebs-fussbodenbau.de",
+    "address": {"@type":"PostalAddress","streetAddress":"Am Fischlerbach 29","postalCode":"55494","addressLocality":"Rheinböllen","addressCountry":"DE"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+  <slot />
+</body>
+</html>
