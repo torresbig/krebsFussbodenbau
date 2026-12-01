@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Krebs Fussbodenbau GmbH aus Rheinböllen. Estricharbeiten, Bodenbeläge, Bautrocknung und Geräteverleih für private und gewerbliche Projekte.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#263b31">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Krebs Fussbodenbau GmbH">
+  <meta property="og:title" content="Krebs Fussbodenbau – Handwerk, das trägt.">
+  <meta property="og:description" content="Estrich und Bodenbeläge aus einer Hand. Aus Rheinböllen für private und gewerbliche Projekte.">
+  <title>Krebs Fussbodenbau GmbH | Handwerk, das trägt.</title>
+  <link rel="icon" href="img/logo/krebs_gruen.png">
+  <style>
+    :root{
+      color-scheme:light;
+      --forest:#263b31;--forest-deep:#1c2b24;--moss:#697c61;--moss-light:#dce4d8;
+      --paper:#f5f4ee;--white:#fffefa;--ink:#252c27;--muted:#69716a;--line:#d9ded6;
+      --clay:#b47c55;--serif:Georgia,"Times New Roman",serif;
+      --sans:Arial,Helvetica,sans-serif;--content:1280px;--gutter:clamp(22px,5vw,76px);
+      --shadow:0 24px 70px rgba(24,39,30,.12)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+    img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}button{cursor:pointer}
+    :focus-visible{outline:3px solid var(--clay);outline-offset:4px}
+    ::selection{background:var(--moss-light);color:var(--forest-deep)}
+    .wrap{width:min(calc(100% - var(--gutter)*2),var(--content));margin-inline:auto}
+    .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 22px;color:var(--moss);font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
+    .eyebrow.light{color:#c6d1c4}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2{font-weight:500;letter-spacing:-.055em;line-height:1.04}
+    h1{font-size:clamp(52px,7.6vw,112px);max-width:850px;margin:0 0 25px}
+    h1 em,h2 em{font-family:var(--serif);font-weight:400}
+    h2{font-size:clamp(42px,5.6vw,78px);margin:0 0 25px}
+    .lead{max-width:580px;color:var(--muted);font-size:17px;line-height:1.8}
+    .button{display:inline-flex;min-height:54px;align-items:center;justify-content:center;gap:26px;padding:14px 20px;border:1px solid transparent;background:var(--moss);color:white;font-size:12px;font-weight:700;letter-spacing:.035em;transition:background .2s,transform .2s}
+    .button:hover{background:var(--forest);transform:translateY(-2px)}
+    .button-light{background:var(--paper);color:var(--forest)}
+    .button-light:hover{background:white;color:var(--forest)}
+    .button-outline{background:transparent;border-color:#ffffff8c;color:white}
+    .button-outline:hover{background:#ffffff18;border-color:white}
+    .arrow{font-size:18px;line-height:1}
+    .site-header{position:absolute;z-index:20;inset:0 0 auto;color:white}
+    .header-inner{height:94px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff3b}
+    .brand{display:flex;align-items:center;gap:10px;color:white;line-height:1}
+    .brand-name{display:block;font-size:26px;font-weight:800;letter-spacing:.16em}
+    .brand-sub{display:block;margin-top:6px;font-size:10px;font-weight:700;letter-spacing:.13em}
+    .brand img{width:44px;height:42px;object-fit:contain;filter:brightness(0) invert(1);opacity:.92}
+    .nav{display:flex;align-items:center;gap:clamp(17px,2.4vw,34px);font-size:12px;font-weight:700}
+    .nav>a:not(.nav-cta){color:#e5e9e4;transition:color .2s}
+    .nav>a:hover{color:#d7c1a8}
+    .nav-cta{padding:12px 17px;background:var(--moss);color:white}
+    .menu-button{display:none;width:46px;height:46px;border:1px solid #ffffff70;background:#ffffff10;color:white}
+    .menu-button span{display:block;width:19px;height:1px;margin:5px auto;background:currentColor;transition:transform .2s}
+    .hero{position:relative;min-height:720px;height:min(900px,100svh);display:flex;align-items:center;overflow:hidden;background:var(--forest-deep);color:white}
+    .hero-photo,.hero-overlay{position:absolute;inset:0;width:100%;height:100%}
+    .hero-photo{object-fit:cover;object-position:center 55%;animation:hero-arrive 1.2s ease-out both}
+    .hero-overlay{background:linear-gradient(90deg,rgba(18,34,26,.88) 0%,rgba(18,34,26,.66) 46%,rgba(18,34,26,.13) 100%),linear-gradient(0deg,rgba(18,34,26,.62),transparent 38%)}
+    .hero-content{position:relative;padding-top:100px}
+    .hero h1 span{display:block;color:#dce3d8}
+    .hero-tagline{margin:0 0 14px;color:#e3c9ae;font:italic clamp(18px,2vw,24px)/1.3 var(--serif)}
+    .hero-copy{max-width:480px;margin:0 0 30px;color:#e0e5df;font-size:16px;line-height:1.8}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-meta{position:absolute;right:var(--gutter);bottom:38px;display:flex;align-items:center;gap:28px;color:#e5e9e4;font-size:10px;font-weight:700;letter-spacing:.15em}
+    .hero-meta span+span{padding-left:28px;border-left:1px solid #ffffff70}
+    .hero-index{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;color:#ffffffa8;font-size:10px;letter-spacing:.2em}
+    .trust-strip{background:var(--forest);color:white}
+    .trust-inner{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;min-height:104px}
+    .trust-item{padding:10px 24px;border-left:1px solid #ffffff30}
+    .trust-item:first-child{padding-left:0;border-left:0}
+    .trust-item strong{display:block;font:clamp(23px,2.7vw,34px)/1 var(--serif);font-weight:400;color:#e5d3bd}
+    .trust-item span{display:block;margin-top:9px;color:#d2d9d1;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .section{padding:clamp(82px,10vw,145px) 0}
+    .intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,10vw,150px);align-items:start}
+    .intro-aside{padding-top:10px}
+    .intro-aside p{max-width:390px;color:var(--muted);line-height:1.9}
+    .intro-aside .signature{margin-top:34px;color:var(--forest);font:italic 22px var(--serif)}
+    .intro-main h2{max-width:760px}
+    .intro-main h2 em{color:var(--moss)}
+    .intro-main .lead{max-width:670px}
+    .intro-bottom{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:45px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+    .services-section{background:#e8ebe4}
+    .section-top{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:54px}
+    .section-top>p{max-width:330px;margin:0 0 8px;color:var(--muted);font-size:14px;line-height:1.8}
+    .section-top h2{margin-bottom:0}
+    .service-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .service-card{position:relative;grid-column:span 6;min-height:410px;overflow:hidden;background:var(--white)}
+    .service-card:nth-child(3),.service-card:nth-child(4){grid-column:span 6;min-height:255px}
+    .service-image{position:absolute;inset:0 0 auto;height:100%;overflow:hidden;background:#d3d9d0}
+    .service-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+    .service-card:hover .service-image img{transform:scale(1.035)}
+    .service-card.has-image:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(20,35,27,.88))}
+    .service-card-copy{position:absolute;z-index:2;inset:auto 0 0;padding:30px 34px;color:white}
+    .service-card-copy .number{display:block;margin-bottom:12px;color:#e2c6a9;font-size:10px;font-weight:700;letter-spacing:.16em}
+    .service-card-copy h3{margin:0 0 10px;font:clamp(27px,3vw,38px)/1.05 var(--serif);font-weight:400;letter-spacing:-.025em}
+    .service-card-copy p{max-width:520px;margin:0;color:#e5e9e4;font-size:13px;line-height:1.7}
+    .service-card.simple{display:flex;align-items:flex-start;justify-content:space-between;padding:34px;background:var(--forest);color:white}
+    .service-card.simple:nth-child(4){background:#d7dfd2;color:var(--forest)}
+    .service-card.simple .number{display:block;margin-bottom:24px;color:#c8d3c4;font-size:10px;font-weight:700;letter-spacing:.16em}
+    .service-card.simple:nth-child(4) .number{color:var(--moss)}
+    .service-card.simple h3{margin:0 0 12px;font:clamp(27px,3vw,38px)/1.05 var(--serif);font-weight:400}
+    .service-card.simple p{max-width:390px;margin:0;color:#e1e7df;font-size:13px;line-height:1.7}
+    .service-card.simple:nth-child(4) p{color:#4d5b50}
+    .service-symbol{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border:1px solid #ffffff60;color:#e4cbb2;font-size:22px}
+    .service-card.simple:nth-child(4) .service-symbol{border-color:#879583;color:var(--forest)}
+    .projects-section{background:var(--paper)}
+    .project-pair{display:grid;grid-template-columns:1.28fr .92fr;gap:22px;align-items:stretch}
+    .project-card{background:var(--white);min-width:0}
+    .project-card:nth-child(2){margin-top:76px}
+    .project-photo{height:clamp(240px,32vw,420px);overflow:hidden;background:#d9ded6}
+    .project-photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+    .project-card:hover .project-photo img{transform:scale(1.03)}
+    .project-copy{padding:25px 28px 30px}
+    .project-copy span{color:var(--moss);font-size:10px;font-weight:700;letter-spacing:.15em}
+    .project-copy h3{margin:12px 0 8px;font:clamp(27px,3vw,38px)/1.08 var(--serif);font-weight:400}
+    .project-copy p{margin:0;color:var(--muted);font-size:13px}
+    .gallery-section{background:var(--forest-deep);color:white}
+    .gallery-section .eyebrow{color:#c9d4c7}
+    .gallery-section .section-top>p{color:#c4cdc3}
+    .gallery-grid{display:grid;grid-template-columns:1.25fr .8fr .95fr;grid-template-rows:245px 245px;gap:12px}
+    .gallery-item{position:relative;min-width:0;overflow:hidden;padding:0;border:0;background:#34483a;text-align:left;color:white}
+    .gallery-item:first-child{grid-row:span 2}
+    .gallery-item:nth-child(4){grid-column:2 / 4}
+    .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .65s}
+    .gallery-item:hover img{transform:scale(1.045)}
+    .gallery-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#101a13b8)}
+    .gallery-label{position:absolute;z-index:1;right:17px;bottom:17px;left:19px;display:flex;justify-content:space-between;gap:12px;font-size:10px;font-weight:700;letter-spacing:.12em}
+    .gallery-label b{font-size:18px;color:#e1c4a6}
+    .gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:24px}
+    .gallery-controls p{margin:0;color:#c1cbc0;font-size:12px}
+    .gallery-more{border:0;border-bottom:1px solid #aebcae;padding:8px 0;background:transparent;color:white;font-size:12px;font-weight:700}
+    .gallery-more:hover{color:#e1c4a6}
+    .lightbox{position:fixed;z-index:100;inset:0;display:none;align-items:center;justify-content:center;padding:30px;background:rgba(9,15,11,.94)}
+    .lightbox.open{display:flex}
+    .lightbox figure{position:relative;display:grid;justify-items:center;max-width:min(1100px,100%);max-height:100%;margin:0}
+    .lightbox img{max-width:100%;max-height:78vh;object-fit:contain}
+    .lightbox figcaption{margin-top:12px;color:#e5e9e4;font-size:12px}
+    .lightbox button{position:absolute;display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff70;background:#263b31;color:white;font-size:26px}
+    .lightbox-close{top:-58px;right:0}.lightbox-prev{top:50%;left:-60px;transform:translateY(-50%)}.lightbox-next{top:50%;right:-60px;transform:translateY(-50%)}
+    .area-section{background:#e4e9e1}
+    .area-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(40px,8vw,110px);align-items:center}
+    .area-copy h2 em{color:var(--moss)}
+    .area-copy>p:not(.eyebrow){max-width:450px;color:#58645a;line-height:1.85}
+    .area-places{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:25px 0 32px}
+    .area-places li{padding:8px 12px;border:1px solid #c1ccbf;color:#394b3e;font-size:11px;font-weight:700}
+    .area-map{position:relative;display:grid;place-items:center;min-height:420px;padding:35px;background:#25382d}
+    .area-map img{width:min(100%,560px);height:auto}
+    .area-map span{position:absolute;right:22px;bottom:18px;left:22px;color:#e5e9e4;font-size:10px;font-weight:700;letter-spacing:.14em}
+    .contact-section{background:var(--forest);color:white}
+    .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(45px,9vw,125px);align-items:start}
+    .contact-copy h2{max-width:560px}
+    .contact-copy h2 em{color:#d6c1a8}
+    .contact-copy>p:not(.eyebrow){max-width:420px;color:#d1d9d0;line-height:1.8}
+    .contact-list{display:grid;gap:22px;margin-top:44px}
+    .contact-row{padding-top:18px;border-top:1px solid #ffffff38}
+    .contact-row span{display:block;margin-bottom:7px;color:#c8d4c5;font-size:10px;font-weight:700;letter-spacing:.15em}
+    .contact-row a,.contact-row p{margin:0;color:white;font-size:16px}
+    .contact-row a:hover{color:#e4c7a8}
+    .showroom{margin-top:10px;color:#d1d9d0!important;font-size:13px!important;line-height:1.7}
+    .contact-form{padding:clamp(24px,4vw,42px);background:var(--white);color:var(--ink)}
+    .form-heading{display:flex;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+    .form-heading strong{font-size:11px;letter-spacing:.13em}
+    .form-heading span{color:var(--muted);font-size:11px}
+    .form-fields{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin-top:24px}
+    .field{display:grid;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:11px;font-weight:700;color:#4f5c52}
+    .field input,.field textarea,.field select{width:100%;min-height:48px;border:1px solid #cbd2c8;border-radius:0;padding:12px;background:white;color:var(--ink)}
+    .field textarea{min-height:115px;resize:vertical}
+    .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--moss);outline-offset:1px}
+    .form-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:20px}
+    .form-foot small{max-width:260px;color:var(--muted);font-size:10px;line-height:1.5}
+    .form-status{min-height:20px;margin:12px 0 0;color:var(--forest);font-size:12px}
+    .footer{padding:54px 0 24px;background:var(--forest-deep);color:white}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:35px;padding-bottom:48px}
+    .footer-brand p{margin-top:18px;color:#c1cbc0;font-size:13px}
+    .footer h3{margin:0 0 16px;color:#d5c1a8;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+    .footer-links{display:grid;gap:9px;color:#dce3da;font-size:12px}
+    .footer-links a:hover{color:#e3c6a8}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:20px;border-top:1px solid #ffffff30;color:#aeb9ae;font-size:10px;letter-spacing:.1em}
+    .legal{padding:34px 0;background:#17241d;color:#c4cdc3}
+    .legal details{border-top:1px solid #ffffff30;padding:14px 0}
+    .legal summary{cursor:pointer;color:#e5e9e4;font-size:12px;font-weight:700}
+    .legal p{margin:14px 0 0;font-size:12px;line-height:1.8}
+    .mobile-call{display:none}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in-view{opacity:1;transform:none}
+    @keyframes hero-arrive{from{transform:scale(1.045);opacity:.7}to{transform:scale(1);opacity:1}}
+    @media(max-width:900px){
+      .nav{gap:15px;font-size:11px}.nav>a:nth-child(2),.nav>a:nth-child(5){display:none}
+      .trust-inner{grid-template-columns:repeat(2,1fr);padding:16px 0}
+      .trust-item{padding:15px 20px}.trust-item:nth-child(odd){border-left:0;padding-left:0}
+      .intro-grid,.area-grid,.contact-grid{grid-template-columns:1fr;gap:38px}
+      .intro-aside{order:2}.intro-main{order:1}
+      .project-pair{grid-template-columns:1fr 1fr}.project-card:nth-child(2){margin-top:40px}
+      .gallery-grid{grid-template-rows:210px 210px}
+      .footer-grid{grid-template-columns:1.2fr 1fr 1fr}
+      .footer-grid>div:last-child{grid-column:2}
+    }
+    @media(max-width:640px){
+      :root{--gutter:21px}
+      html{scroll-padding-top:72px}
+      .header-inner{height:76px}
+      .brand-name{font-size:22px}.brand-sub{font-size:9px}.brand img{width:36px;height:35px}
+      .menu-button{display:block}
+      .nav{position:absolute;top:76px;right:0;left:0;display:none;align-items:stretch;gap:0;padding:8px var(--gutter) 18px;background:var(--forest-deep);border-bottom:1px solid #ffffff35}
+      .nav.open{display:flex;flex-direction:column}
+      .nav>a:not(.nav-cta),.nav>a:nth-child(2),.nav>a:nth-child(5){display:block;padding:13px 0;border-bottom:1px solid #ffffff24;font-size:13px}
+      .nav-cta{margin-top:12px;text-align:center;padding:15px}
+      .hero{height:auto;min-height:720px;max-height:none;align-items:flex-end;padding:155px 0 105px}
+      .hero-photo{object-position:58% center}
+      .hero-overlay{background:linear-gradient(0deg,rgba(18,34,26,.94) 0%,rgba(18,34,26,.67) 62%,rgba(18,34,26,.2) 100%)}
+      .hero-content{padding-top:40px}
+      h1{font-size:clamp(49px,13vw,74px)}
+      .hero-copy{font-size:15px}
+      .hero-meta{right:var(--gutter);bottom:25px;left:var(--gutter);justify-content:space-between;gap:10px;font-size:9px}
+      .hero-meta span+span{padding-left:12px}
+      .hero-index{display:none}
+      .trust-inner{min-height:0}
+      .trust-item{padding:14px 12px}
+      .trust-item strong{font-size:25px}.trust-item span{font-size:9px}
+      .section{padding:76px 0}
+      .section-top{display:block;margin-bottom:32px}
+      .section-top>p{margin-top:18px}
+      .service-grid{grid-template-columns:1fr;gap:12px}
+      .service-card,.service-card:nth-child(3),.service-card:nth-child(4){grid-column:1;min-height:330px}
+      .service-card.simple{min-height:220px;padding:26px}
+      .service-card-copy{padding:24px}
+      .project-pair{grid-template-columns:1fr;gap:18px}
+      .project-card:nth-child(2){margin-top:0}
+      .project-photo{height:260px}
+      .project-copy{padding:22px}
+      .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:210px 160px 180px}
+      .gallery-item:first-child{grid-row:auto;grid-column:1/-1}
+      .gallery-item:nth-child(4){grid-column:1/-1}
+      .gallery-controls{align-items:flex-start;flex-direction:column}
+      .lightbox{padding:20px}
+      .lightbox-prev{left:0}.lightbox-next{right:0}
+      .area-map{min-height:280px;padding:18px}
+      .form-fields{grid-template-columns:1fr}
+      .field.full{grid-column:auto}
+      .form-foot{align-items:flex-start;flex-direction:column}
+      .form-foot .button{width:100%}
+      .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+      .footer-grid>div:first-child{grid-column:1/-1}
+      .footer-grid>div:last-child{grid-column:auto}
+      .footer-bottom{flex-direction:column;gap:8px}
+      .mobile-call{position:fixed;z-index:30;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:#566f55;color:white;box-shadow:0 -8px 28px #14241930;font-size:12px;font-weight:700}
+      .mobile-call strong{font-size:13px;letter-spacing:.02em}
+      body{padding-bottom:62px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#start" aria-label="Krebs Fussbodenbau – Startseite">
+        <span><span class="brand-name">KREBS</span><span class="brand-sub">FUSSBODENBAU GmbH</span></span>
+        <img src="img/logo/krebs_gruen.png" alt="" width="44" height="42">
+      </a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü öffnen"><span></span><span></span></button>
+      <nav class="nav" id="main-nav" aria-label="Hauptnavigation">
+        <a href="#unternehmen">Unternehmen</a><a href="#leistungen">Leistungen</a><a href="#projekte">Projekte</a><a href="#einblicke">Einblicke</a><a href="#region">Region</a><a class="nav-cta" href="#kontakt">Kontakt aufnehmen ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <img class="hero-photo" src="img/new/optimized/IMG_3891.jpg" alt="Heller, hochwertiger Boden in einem modernen Wohnraum" fetchpriority="high" width="1600" height="1067">
+      <div class="hero-overlay"></div>
+      <div class="wrap hero-content">
+        <p class="eyebrow light">Meisterbetrieb · Rheinböllen · Seit 1995</p>
+        <h1>Ein guter Boden.<br><span>Ein gutes Gefühl.</span></h1>
+        <p class="hero-tagline">Weil wir alle drauf stehen.</p>
+        <p class="hero-copy">Estrich und Bodenbeläge aus einer Hand. Sorgfältig geplant und sauber umgesetzt – für private Wohnräume und anspruchsvolle Gewerbeflächen.</p>
+        <div class="hero-actions"><a class="button" href="#kontakt">Projekt besprechen <span class="arrow">↗</span></a><a class="button button-outline" href="#leistungen">Leistungen entdecken <span class="arrow">↓</span></a></div>
+      </div>
+      <div class="hero-index">KREBS FUSSBODENBAU · 01 / 06</div>
+      <div class="hero-meta"><span>HANDWERK SEIT 1995</span><span>RHEINBÖLLEN &amp; REGION</span><span>PRIVAT &amp; GEWERBE</span></div>
+    </section>
+
+    <section class="trust-strip" aria-label="Unternehmensdaten">
+      <div class="wrap trust-inner">
+        <div class="trust-item"><strong>1995</strong><span>Seit über 30 Jahren</span></div>
+        <div class="trust-item"><strong>2 in 1</strong><span>Estrich &amp; Bodenbelag</span></div>
+        <div class="trust-item"><strong>Privat</strong><span>Wohnen &amp; Gewerbe</span></div>
+        <div class="trust-item"><strong>Regional</strong><span>Aus Rheinböllen</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="unternehmen">
+      <div class="wrap intro-grid">
+        <aside class="intro-aside reveal">
+          <p class="eyebrow">Das Unternehmen</p>
+          <p>Ein Boden begleitet einen Raum über viele Jahre. Deshalb kommt es auf Erfahrung, eine gute Vorbereitung und die passende Ausführung an.</p>
+          <p class="signature">Krebs Fussbodenbau · Rheinböllen</p>
+        </aside>
+        <div class="intro-main reveal">
+          <h2>Von der ersten Schicht bis zum letzten <em>Feinschliff.</em></h2>
+          <p class="lead">Seit 1995 steht Krebs Fussbodenbau für fachgerechte Estricharbeiten und Bodenbeläge. Wir begleiten private Bauherren, Unternehmen und größere Bauvorhaben – persönlich, sorgfältig und mit dem Blick fürs Detail.</p>
+          <div class="intro-bottom"><span>Persönlich beraten</span><span>Sauber geplant</span><span>Präzise umgesetzt</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="leistungen">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <div><p class="eyebrow">Was wir für Sie tun</p><h2>Leistungen, die<br><em>zusammenpassen.</em></h2></div>
+          <p>Ein Ansprechpartner für unterschiedliche Aufgaben rund um Boden, Estrich und Trocknung.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card has-image reveal">
+            <div class="service-image"><img src="img/new/optimized/IMG_2398.jpg" alt="Bodenbelag in Fischgrätoptik mit sauberem Übergang" loading="lazy" width="1200" height="800"></div>
+            <div class="service-card-copy"><span class="number">01 / BODENBELÄGE</span><h3>Der passende Belag<br>für Ihren Raum.</h3><p>Fertigparkett · Massivholz · Vinyl · Designboden · Microzement · Sichtspachtel · Teppich · Linoleum · PVC/CV · Kork · Laminat · Epoxidharz · PU</p></div>
+          </article>
+          <article class="service-card has-image reveal">
+            <div class="service-image"><img src="img/new/optimized/IMG_9463.jpg" alt="Vorbereiteter Estrich als Grundlage für den Bodenaufbau" loading="lazy" width="1200" height="800"></div>
+            <div class="service-card-copy"><span class="number">02 / ESTRICHARBEITEN</span><h3>Die Grundlage<br>für alles Weitere.</h3><p>Neubau · Sanierung · Untergrundvorbereitung · Bodenaufbau</p></div>
+          </article>
+          <article class="service-card simple reveal">
+            <div><span class="number">03 / BAUTROCKNUNG</span><h3>Wenn es trocken<br>werden muss.</h3><p>Neubautrocknung · Wasserschäden · Bautrockner mieten</p></div><span class="service-symbol" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-card simple reveal">
+            <div><span class="number">04 / GERÄTEVERLEIH</span><h3>Das passende<br>Gerät zur Hand.</h3><p>Bautrockner · Schleifmaschinen · Geräte für Ihr Bauvorhaben</p></div><span class="service-symbol" aria-hidden="true">↗</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projekte">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <div><p class="eyebrow">Unterschiedliche Maßstäbe</p><h2>Von Zuhause bis<br><em>Großfläche.</em></h2></div>
+          <p>Ob einzelner Wohnraum oder großes gewerbliches Vorhaben – jedes Projekt verdient die gleiche Sorgfalt.</p>
+        </div>
+        <div class="project-pair">
+          <article class="project-card reveal">
+            <div class="project-photo"><img src="img/new/optimized/IMG_5877.jpg" alt="Großflächiges Bodenprojekt in einer Gewerbe- und Sporthalle" loading="lazy" width="1400" height="900"></div>
+            <div class="project-copy"><span>GROSSE PROJEKTE · GEWERBE</span><h3>Wenn Fläche gefragt ist.</h3><p>Gewerbe · Großflächen · Sport- und Nutzflächen · anspruchsvolle Bauvorhaben</p></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-photo"><img src="img/new/optimized/IMG_9362.jpg" alt="Hochwertiger Bodenbelag in einem privaten Wohnbereich" loading="lazy" width="1200" height="900"></div>
+            <div class="project-copy"><span>KLEINE &amp; PRIVATE PROJEKTE</span><h3>Räume zum Wohlfühlen.</h3><p>Privat · Neubau · Renovierung · individuelle Bodenlösungen</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="einblicke">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <div><p class="eyebrow">Einblicke in unsere Arbeit</p><h2>Am besten spricht<br><em>das Ergebnis.</em></h2></div>
+          <p>Echte Projektaufnahmen aus unterschiedlichen Räumen und Einsatzbereichen.</p>
+        </div>
+        <div class="gallery-grid" id="gallery">
+          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_3891.jpg" data-alt="Heller Boden in einem modernen Wohnraum"><img src="img/new/optimized/IMG_3891.jpg" alt="Heller Boden in einem modernen Wohnraum" loading="lazy"><span class="gallery-label">WOHNRÄUME <b>↗</b></span></button>
+          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_2398.jpg" data-alt="Boden in Fischgrätoptik"><img src="img/new/optimized/IMG_2398.jpg" alt="Boden in Fischgrätoptik" loading="lazy"><span class="gallery-label">DETAILS <b>↗</b></span></button>
+          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_3994.jpg" data-alt="Bodenbelag in einem Gastraum"><img src="img/new/optimized/IMG_3994.jpg" alt="Bodenbelag in einem Gastraum" loading="lazy"><span class="gallery-label">GEWERBE <b>↗</b></span></button>
+          <button class="gallery-item" type="button" data-src="img/new/optimized/IMG_1839.jpg" data-alt="Heller Boden in einem Wohnbereich"><img src="img/new/optimized/IMG_1839.jpg" alt="Heller Boden in einem Wohnbereich" loading="lazy"><span class="gallery-label">BÖDEN ZUM LEBEN <b>↗</b></span></button>
+        </div>
+        <div class="gallery-controls"><p id="gallery-count">4 ausgewählte Projektbilder</p><button class="gallery-more" id="gallery-more" type="button">Weitere Projektbilder laden ↓</button></div>
+      </div>
+    </section>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Projektbild vergrößert">
+      <figure><button class="lightbox-close" id="lightbox-close" type="button" aria-label="Bild schließen">×</button><button class="lightbox-prev" id="lightbox-prev" type="button" aria-label="Vorheriges Bild">‹</button><img id="lightbox-image" alt=""><button class="lightbox-next" id="lightbox-next" type="button" aria-label="Nächstes Bild">›</button><figcaption id="lightbox-caption"></figcaption></figure>
+    </div>
+
+    <section class="section area-section" id="region">
+      <div class="wrap area-grid">
+        <div class="area-copy reveal">
+          <p class="eyebrow">Von hier aus unterwegs</p>
+          <h2>In der Region<br><em>zu Hause.</em></h2>
+          <p>Unser Standort ist Rheinböllen. Von hier aus betreuen wir Projekte in der näheren Umgebung und – je nach Vorhaben – auch darüber hinaus.</p>
+          <ul class="area-places"><li>Rheinböllen &amp; Umgebung</li><li>Koblenz</li><li>Frankfurt</li><li>Trier</li><li>Kaiserslautern</li><li>Köln</li><li>Mainz</li></ul>
+          <a class="button" href="#kontakt">Projektstandort besprechen <span class="arrow">↗</span></a>
+        </div>
+        <div class="area-map reveal"><img src="img/gebiet/einzugsgebiet.png" alt="Karte des Einzugsgebiets rund um Rheinböllen mit Orten wie Köln, Frankfurt, Trier und Kaiserslautern" loading="lazy" width="900" height="650"><span>UNSER EINSATZGEBIET · STARTPUNKT RHEINBÖLLEN</span></div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="kontakt">
+      <div class="wrap contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow light">Der nächste Schritt</p>
+          <h2>Was haben Sie<br><em>vor?</em></h2>
+          <p>Erzählen Sie uns kurz von Ihrem Vorhaben. Wir freuen uns darauf, mehr darüber zu erfahren.</p>
+          <div class="contact-list">
+            <div class="contact-row"><span>RUFEN SIE UNS AN</span><a href="tel:067643646">06764 – 3646 ↗</a></div>
+            <div class="contact-row"><span>SCHREIBEN SIE UNS</span><a href="mailto:info@krebs-fussbodenbau.de">info@krebs-fussbodenbau.de ↗</a></div>
+            <div class="contact-row"><span>BESUCHEN SIE UNS</span><p>Am Fischlerbach 29<br>55494 Rheinböllen</p><p class="showroom">Bodenbelagsausstellung: täglich bis 13:00 Uhr oder nach Terminvereinbarung.</p><a href="https://maps.google.de/maps?q=Am+Fischlerbach+29,+55494+Rheinb%C3%B6llen" target="_blank" rel="noopener noreferrer">Route planen ↗</a></div>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contact-form">
+          <div class="form-heading"><strong>IHRE PROJEKTANFRAGE</strong><span>Unverbindlich &amp; persönlich</span></div>
+          <div class="form-fields">
+            <div class="field"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div>
+            <div class="field"><label for="phone">Telefon</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50"></div>
+            <div class="field"><label for="email">E-Mail-Adresse *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+            <div class="field"><label for="service">Worum geht es?</label><select id="service" name="service"><option value="">Bitte auswählen</option><option>Estricharbeiten</option><option>Bodenbeläge</option><option>Bautrocknung</option><option>Geräteverleih</option><option>Komplettprojekt</option><option>Sonstiges</option></select></div>
+            <div class="field full"><label for="message">Ihre Nachricht *</label><textarea id="message" name="message" required maxlength="1800" placeholder="Ein paar Stichpunkte zu Ihrem Vorhaben reichen völlig aus."></textarea></div>
+          </div>
+          <div class="form-foot"><small>Beim Absenden öffnet sich Ihr E-Mail-Programm mit einer vorbereiteten Nachricht. Die Nachricht wird nicht automatisch versendet.</small><button class="button" type="submit">E-Mail vorbereiten <span class="arrow">↗</span></button></div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand"><a class="brand" href="#start"><span><span class="brand-name">KREBS</span><span class="brand-sub">FUSSBODENBAU GmbH</span></span><img src="img/logo/krebs_gruen.png" alt="" width="44" height="42"></a><p>Erfahrung seit 1995.<br>Aus Rheinböllen für die Region.</p></div>
+      <div><h3>Entdecken</h3><div class="footer-links"><a href="#unternehmen">Unternehmen</a><a href="#leistungen">Leistungen</a><a href="#projekte">Projekte</a><a href="#einblicke">Einblicke</a></div></div>
+      <div><h3>Kontakt</h3><div class="footer-links"><a href="tel:067643646">06764 – 3646</a><a href="mailto:info@krebs-fussbodenbau.de">info@krebs-fussbodenbau.de</a><span>Am Fischlerbach 29<br>55494 Rheinböllen</span></div></div>
+      <div><h3>Rechtliches</h3><div class="footer-links"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© Krebs Fussbodenbau GmbH</span><span>WEIL WIR ALLE DRAUF STEHEN.</span></div>
+  </footer>
+
+  <div class="legal" id="impressum"><div class="wrap"><details><summary>Impressum</summary><p>Krebs Fussbodenbau GmbH<br>Am Fischlerbach 29<br>55494 Rheinböllen<br>Telefon: 06764 – 3646<br>E-Mail: info@krebs-fussbodenbau.de</p><p>Vertretungsberechtigter Geschäftsführer: [Name]<br>Umsatzsteuer-Identifikationsnummer: DE309863741</p><p><em>Hinweis: Die Angaben müssen vervollständigt und an die aktuelle Situation angepasst werden.</em></p></details><details id="datenschutz"><summary>Datenschutz</summary><p>Verantwortliche Stelle: Krebs Fussbodenbau GmbH, Am Fischlerbach 29, 55494 Rheinböllen.</p><p><em>Die Datenschutzerklärung muss vervollständigt und an die tatsächliche Datenverarbeitung angepasst werden. Vor Veröffentlichung rechtlich prüfen lassen.</em></p></details></div></div>
+
+  <a class="mobile-call" href="tel:067643646" aria-label="Krebs Fussbodenbau anrufen: 06764 3646"><span>Direkt anrufen</span><strong>06764 – 3646 ↗</strong></a>
+
+  <script>
+    (function(){
+      const menuButton=document.getElementById('menu-button');
+      const nav=document.getElementById('main-nav');
+      menuButton.addEventListener('click',function(){
+        const open=menuButton.getAttribute('aria-expanded')!=='true';
+        menuButton.setAttribute('aria-expanded',String(open));
+        menuButton.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');
+        nav.classList.toggle('open',open);
+      });
+      nav.addEventListener('click',function(event){
+        if(event.target.closest('a')){nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Menü öffnen');}
+      });
+
+      const photos=[
+        ['IMG_3891','Heller Boden in einem modernen Wohnraum'],
+        ['IMG_2398','Boden in Fischgrätoptik'],
+        ['IMG_3994','Bodenbelag in einem Gastraum'],
+        ['IMG_1839','Heller Boden in einem Wohnbereich'],
+        ['IMG_2401','Projektaufnahme 05'],['IMG_2408','Projektaufnahme 06'],
+        ['IMG_2660','Projektaufnahme 07'],['IMG_2977','Projektaufnahme 08'],
+        ['IMG_2979','Projektaufnahme 09'],['IMG_3130','Projektaufnahme 10'],
+        ['IMG_4136','Projektaufnahme 11'],['IMG_4365','Projektaufnahme 12'],
+        ['IMG_5009','Projektaufnahme 13'],['IMG_5457','Projektaufnahme 14'],
+        ['IMG_5462','Projektaufnahme 15'],['IMG_5877','Großflächiges Gewerbeprojekt'],
+        ['IMG_6158','Projektaufnahme 17'],['IMG_6205','Projektaufnahme 18'],
+        ['IMG_6616','Projektaufnahme 19'],['IMG_7200','Projektaufnahme 20'],
+        ['IMG_7882','Projektaufnahme 21'],['IMG_8869','Projektaufnahme 22'],
+        ['IMG_8999','Projektaufnahme 23'],['IMG_9128','Fertig verlegter Boden'],
+        ['IMG_9354','Projektaufnahme 25'],['IMG_9362','Privater Wohnbereich'],
+        ['IMG_9458','Projektaufnahme 27'],['IMG_9463','Estrichoberfläche'],
+        ['IMG_9635','Projektaufnahme 29'],['IMG_9682','Projektaufnahme 30'],
+        ['IMG_9860','Projektaufnahme 31'],['IMG_9916','Projektaufnahme 32']
+      ];
+      const gallery=document.getElementById('gallery');
+      const moreButton=document.getElementById('gallery-more');
+      const count=document.getElementById('gallery-count');
+      let shown=4,active=0;
+      const lightbox=document.getElementById('lightbox');
+      const lightboxImage=document.getElementById('lightbox-image');
+      const caption=document.getElementById('lightbox-caption');
+      function items(){return Array.from(gallery.querySelectorAll('.gallery-item'));}
+      function addPhotos(){
+        const end=Math.min(shown+6,photos.length);
+        for(let i=shown;i<end;i++){
+          const item=document.createElement('button');
+          item.type='button';item.className='gallery-item';
+          item.dataset.src='img/new/optimized/'+photos[i][0]+'.jpg';item.dataset.alt=photos[i][1];
+          const image=document.createElement('img');image.src=item.dataset.src;image.alt=photos[i][1];image.loading='lazy';image.width=900;image.height=650;
+          const label=document.createElement('span');label.className='gallery-label';label.innerHTML='<span></span><b aria-hidden="true">↗</b>';label.firstElementChild.textContent=photos[i][1].toUpperCase();
+          item.append(image,label);gallery.append(item);
+        }
+        shown=end;count.textContent=shown+' von '+photos.length+' Projektbildern';
+        if(shown>=photos.length)moreButton.hidden=true;
+      }
+      moreButton.addEventListener('click',addPhotos);
+      gallery.addEventListener('click',function(event){
+        const item=event.target.closest('.gallery-item');if(!item)return;
+        active=items().indexOf(item);showImage();lightbox.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lightbox-close').focus();
+      });
+      function showImage(){
+        const list=items();if(!list.length)return;
+        active=(active+list.length)%list.length;
+        const item=list[active];lightboxImage.src=item.dataset.src;lightboxImage.alt=item.dataset.alt||'';
+        caption.textContent=(active+1)+' / '+list.length+' · '+(item.dataset.alt||'Projektaufnahme');
+      }
+      function closeLightbox(){lightbox.classList.remove('open');lightboxImage.removeAttribute('src');document.body.style.overflow='';}
+      document.getElementById('lightbox-close').addEventListener('click',closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click',function(){active--;showImage();});
+      document.getElementById('lightbox-next').addEventListener('click',function(){active++;showImage();});
+      lightbox.addEventListener('click',function(event){if(event.target===lightbox)closeLightbox();});
+      document.addEventListener('keydown',function(event){
+        if(!lightbox.classList.contains('open'))return;
+        if(event.key==='Escape')closeLightbox();
+        if(event.key==='ArrowLeft'){active--;showImage();}
+        if(event.key==='ArrowRight'){active++;showImage();}
+      });
+
+      const form=document.getElementById('contact-form');
+      form.addEventListener('submit',function(event){
+        event.preventDefault();
+        if(!form.reportValidity())return;
+        const data=new FormData(form);
+        const body=[
+          'Name: '+(data.get('name')||''),
+          'Telefon: '+(data.get('phone')||''),
+          'E-Mail: '+(data.get('email')||''),
+          'Leistung: '+(data.get('service')||'Keine Auswahl'),
+          '',
+          'Nachricht:',
+          (data.get('message')||'')
+        ].join('\r\n');
+        const subject='Projektanfrage über die Website';
+        document.getElementById('form-status').textContent='Ihr E-Mail-Programm sollte sich jetzt mit Ihrer vorbereiteten Anfrage öffnen.';
+        window.location.href='mailto:info@krebs-fussbodenbau.de?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      });
+
+      if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const observer=new IntersectionObserver(function(entries){
+          entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('in-view');observer.unobserve(entry.target);}});
+        },{threshold:.12});
+        document.querySelectorAll('.reveal').forEach(function(element){observer.observe(element);});
+      }else{
+        document.querySelectorAll('.reveal').forEach(function(element){element.classList.add('in-view');});
+      }
+    })();
+  </script>
+</body>
+</html>
