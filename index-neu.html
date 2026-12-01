@@ -77,6 +77,29 @@
     .hero-tagline{margin:18px 0 0;color:#e5e5e1;font-size:clamp(16px,1.8vw,22px);font-weight:700;letter-spacing:.01em}\n    .showroom-note{margin-top:14px;line-height:1.6}\n    .showroom-note strong{color:#f4f4ef}\n  </style>
     <script src="site.js?v=8" defer></script>
   <noscript><style>#request-form{display:none}.gallery-item{pointer-events:none}</style></noscript>
+
+  <style>
+    /* Eigenständige Gestaltung nur für index-neu.html – die Bestandsseiten bleiben unberührt. */
+    .service-keywords{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}
+    .service-keywords span{padding:9px 14px;border:1px solid #d8ddd3;border-radius:30px;background:#fff;color:#3f5140;font-size:12px;font-weight:700;letter-spacing:.01em}
+
+    .brand strong{color:#566a4e}
+    .hero-tagline{letter-spacing:.04em}
+    .section-heading>p,.about-copy>p:not(.eyebrow),.area-copy>p:not(.eyebrow),.contact-copy>p:not(.eyebrow){max-width:560px}
+    .service-body p,.service-small p{line-height:1.65}
+    .service-body p{font-size:14px}
+    .service-small{border:1px solid #e1e4dc}
+    .service-small .number{color:#566a4e}
+    .service-icon{background:#eef1eb;color:#566a4e;border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+    .mobile-contact{background:#566a4e;color:#fff;text-decoration:none}
+    .mobile-contact:hover,.mobile-contact:focus-visible{background:#43563d;color:#fff}
+    .mobile-contact svg{width:21px;height:21px;fill:currentColor;flex:none}
+    .mobile-contact strong{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+    @media(max-width:600px){
+      .mobile-contact{gap:11px;min-height:64px;font-size:14px}
+      .mobile-contact strong{font-size:13px}
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -110,7 +133,7 @@
     <section class="about section-dark" id="ueber-uns">
       <div class="wrap about-grid">
         <div class="about-picture reveal"><img src="img/new/optimized/IMG_1839.jpg" alt="Heller Boden in einem Wohnraum" loading="lazy"><div class="picture-note"><span>HANDWERK, DAS BLEIBT.</span><span aria-hidden="true">↗</span></div></div>
-        <div class="about-copy reveal"><p class="eyebrow">01 / Über uns</p><h2>Erfahrung<br><span>seit 1995.</span></h2><p>Die Krebs Fussbodenbau GmbH steht seit 1995 für Erfahrung im Fussbodenbau. Ob Großprojekt oder kleiner Auftrag – wir kümmern uns mit Sorgfalt um Ihr Vorhaben.</p><p>Ob Estricharbeiten, Bodenbeläge oder beides zusammen: Bei uns erhalten Sie Estrich und Bodenbelag aus einer Hand. Jeder Raum und jedes Vorhaben ist anders. Von der persönlichen Beratung bis zur fachgerechten Ausführung stehen Ihre Wünsche im Mittelpunkt.</p><a class="button button-outline" href="#kontakt">Lernen wir uns kennen <span aria-hidden="true">↗</span></a></div>
+        <div class="about-copy reveal"><p class="eyebrow">01 / Über uns</p><h2>Erfahrung<br><span>seit 1995.</span></h2><p><strong>Seit 1995 in Rheinböllen.</strong> Für private Bauherren, Unternehmen und große Projekte.</p><p><strong>Estrich + Bodenbelag aus einer Hand.</strong> Persönlich geplant. Fachgerecht umgesetzt.</p><a class="button button-outline" href="#kontakt">Lernen wir uns kennen <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="wrap values" aria-label="Unsere Arbeitsweise">
         <div class="reveal"><span>01</span><h3>Persönlich beraten</h3><p>Wir hören zu und finden gemeinsam die passende Lösung.</p></div>
@@ -150,20 +173,21 @@
       <div class="wrap">
         <div class="section-heading reveal">
           <div><p class="eyebrow">03 / Unsere Leistungen</p><h2>Ein guter Boden.<br><span>Viele Möglichkeiten.</span></h2></div>
-          <p>Ob Neubau oder Sanierung: Wir begleiten Ihr Vorhaben vom Untergrund bis zum passenden Bodenbelag.</p>
+          <p>Neubau · Sanierung · Privat · Gewerbe</p>
         </div>
+        <div class="service-keywords" aria-label="Leistungsschwerpunkte"><span>Alles aus einer Hand</span><span>Privat &amp; Gewerbe</span><span>Kleine &amp; große Projekte</span><span>Beratung vor Ort</span></div>
         <div class="services">
-          <article class="service-card reveal" id="bodenbelaege"><div class="service-image"><img src="img/new/optimized/IMG_2398.jpg" alt="Boden in Fischgrätoptik" loading="lazy"></div><div class="service-body"><span class="number">01 / BODENBELÄGE</span><h3>Räume, die sich<br>richtig anfühlen.</h3><p>Fertigparkett, Massivholz, Designböden und Vinyl, Sichtspachtel, Microzement, Teppich, Linoleum, PVC/CV, Korkböden, Laminat sowie Epoxidharz- und PU-Beschichtungen – fachgerecht ausgeführt und passend zu Ihrem Raum.</p><a class="text-link" href="#kontakt">Bodenbelag anfragen <span aria-hidden="true">↗</span></a></div></article>
-          <article class="service-card reveal" id="estrich"><div class="service-image"><img src="img/new/optimized/IMG_3891.jpg" alt="Moderner Raum mit verlegtem Boden" loading="lazy"></div><div class="service-body"><span class="number">02 / ESTRICHARBEITEN</span><h3>Die Basis für<br>gute Ergebnisse.</h3><p>Präzise Estricharbeiten für Neubau und Sanierung – als Grundlage für Ihren weiteren Bodenaufbau.</p><a class="text-link" href="#kontakt">Estrich anfragen <span aria-hidden="true">↗</span></a></div></article>
-          <article class="service-small reveal"><span class="service-icon" aria-hidden="true">↗</span><div><span class="number">03 / BAUTROCKNUNG</span><h3>Wenn es trocken<br>werden muss.</h3><p>Bautrocknung bei Neubau und nach Wasserschäden – inklusive Vermietung von Bautrocknern.</p><a class="text-link" href="#kontakt">Mehr erfahren <span aria-hidden="true">↗</span></a></div></article>
-          <article class="service-small reveal"><span class="service-icon" aria-hidden="true">↗</span><div><span class="number">04 / GERÄTEVERLEIH</span><h3>Das passende<br>Werkzeug.</h3><p>Geräteverleih für Ihr Projekt – unter anderem Bautrockner zur Miete.</p><a class="text-link" href="#kontakt">Verleih anfragen <span aria-hidden="true">↗</span></a></div></article>
+          <article class="service-card reveal" id="bodenbelaege"><div class="service-image"><img src="img/new/optimized/IMG_2398.jpg" alt="Boden in Fischgrätoptik" loading="lazy"></div><div class="service-body"><span class="number">01 / BODENBELÄGE</span><h3>Räume, die sich<br>richtig anfühlen.</h3><p>Fertigparkett · Massivholz · Vinyl · Designboden · Microzement · Sichtspachtel · Teppich · Linoleum · PVC/CV · Kork · Laminat · Epoxidharz · PU</p><a class="text-link" href="#kontakt">Bodenbelag anfragen <span aria-hidden="true">↗</span></a></div></article>
+          <article class="service-card reveal" id="estrich"><div class="service-image"><img src="img/new/optimized/IMG_3891.jpg" alt="Moderner Raum mit verlegtem Boden" loading="lazy"></div><div class="service-body"><span class="number">02 / ESTRICHARBEITEN</span><h3>Die Basis für<br>gute Ergebnisse.</h3><p>Neubau · Sanierung · Untergrundvorbereitung · Bodenaufbau</p><a class="text-link" href="#kontakt">Estrich anfragen <span aria-hidden="true">↗</span></a></div></article>
+          <article class="service-small reveal"><span class="service-icon" aria-hidden="true">↗</span><div><span class="number">03 / BAUTROCKNUNG</span><h3>Wenn es trocken<br>werden muss.</h3><p>Neubautrocknung · Wasserschäden · Bautrockner mieten</p><a class="text-link" href="#kontakt">Mehr erfahren <span aria-hidden="true">↗</span></a></div></article>
+          <article class="service-small reveal"><span class="service-icon" aria-hidden="true">↗</span><div><span class="number">04 / GERÄTEVERLEIH</span><h3>Das passende<br>Werkzeug.</h3><p>Bautrockner · Schleifmaschinen · Geräte für Ihr Bauvorhaben</p><a class="text-link" href="#kontakt">Verleih anfragen <span aria-hidden="true">↗</span></a></div></article>
         </div>
       </div>
     </section>
 
     <section class="projects section-light" id="referenzen">
       <div class="wrap">
-        <div class="section-heading reveal"><div><p class="eyebrow">04 / Einblicke</p><h2>Arbeit, die man<br><span>sehen kann.</span></h2></div><p>Einblicke in Bodenprojekte aus unserer bisherigen Galerie. Jedes Bild erzählt von einem anderen Raum und seinen Möglichkeiten.</p></div>
+        <div class="section-heading reveal"><div><p class="eyebrow">04 / Einblicke</p><h2>Arbeit, die man<br><span>sehen kann.</span></h2></div><p>Wohnräume · Gewerbeflächen · Details · Referenzprojekte</p></div>
         <div class="gallery">
           <button class="gallery-item gallery-wide reveal" type="button" data-image="img/new/optimized/IMG_3891.jpg" data-alt="Heller Boden in einem modernen Wohnraum"><img src="img/new/optimized/IMG_3891.jpg" alt="Heller Boden in einem modernen Wohnraum" loading="lazy"><span>WOHNRÄUME <b aria-hidden="true">↗</b></span></button>
           <button class="gallery-item reveal" type="button" data-image="img/new/optimized/IMG_2398.jpg" data-alt="Boden in Fischgrätoptik mit Treppe"><img src="img/new/optimized/IMG_2398.jpg" alt="Boden in Fischgrätoptik mit Treppe" loading="lazy"><span>DETAILS <b aria-hidden="true">↗</b></span></button>
@@ -177,7 +201,7 @@
 
     <section class="service-area section-light" id="einzugsgebiet">
       <div class="wrap area-grid">
-        <div class="area-copy reveal"><p class="eyebrow">05 / Einzugsgebiet</p><h2>In der Region<br><span>zu Hause.</span></h2><p>Von Rheinböllen aus sind wir für Bodenprojekte in Rheinland-Pfalz und darüber hinaus unterwegs. Unser Einzugsgebiet reicht unter anderem in diese Regionen:</p><ul class="area-places"><li>Rheinböllen &amp; Umgebung</li><li>Koblenz</li><li>Frankfurt</li><li>Trier</li><li>Kaiserslautern</li><li>Köln</li><li>Mainz</li></ul><a class="text-link" href="#kontakt">Projekt in Ihrer Nähe anfragen <span aria-hidden="true">↗</span></a></div>
+        <div class="area-copy reveal"><p class="eyebrow">05 / Einzugsgebiet</p><h2>In der Region<br><span>zu Hause.</span></h2><p>Von Rheinböllen aus im Einsatz – regional und überregional.</p><ul class="area-places"><li>Rheinböllen &amp; Umgebung</li><li>Koblenz</li><li>Frankfurt</li><li>Trier</li><li>Kaiserslautern</li><li>Köln</li><li>Mainz</li></ul><a class="text-link" href="#kontakt">Projekt in Ihrer Nähe anfragen <span aria-hidden="true">↗</span></a></div>
         <div class="area-map reveal"><img src="img/gebiet/einzugsgebiet.png" alt="Karte des Einzugsgebiets rund um Rheinböllen, unter anderem bis Köln, Frankfurt, Trier und Kaiserslautern" loading="lazy"><span>UNSER EINSATZGEBIET <span aria-hidden="true">↗</span></span></div>
       </div>
     </section>
@@ -186,7 +210,7 @@
 
     <section class="contact section-light" id="kontakt">
       <div class="wrap contact-grid">
-        <div class="contact-copy reveal"><p class="eyebrow">06 / Kontakt</p><h2>Ihr Projekt<br><span>beginnt hier.</span></h2><p>Sie haben einen Raum, eine Idee oder eine Frage? Wir freuen uns darauf, von Ihnen zu hören.</p><div class="contact-details"><div><span>RUFEN SIE UNS AN</span><a href="tel:067643646">06764 – 3646 ↗</a></div><div><span>SCHREIBEN SIE UNS</span><a href="mailto:info@krebs-fussbodenbau.de">info@krebs-fussbodenbau.de ↗</a></div><div><span>BESUCHEN SIE UNS</span><p>Am Fischlerbach 29<br>55494 Rheinböllen</p><p class="showroom-note"><strong>Bodenbelagsausstellung</strong><br>Besuchen Sie unsere kleine Ausstellung täglich bis 13:00 Uhr oder nach Terminvereinbarung.</p><a class="route-link" href="https://maps.google.de/maps?q=Am+Fischlerbach+29,+55494+Rheinb%C3%B6llen" target="_blank" rel="noopener noreferrer">Route planen ↗</a></div></div></div>
+        <div class="contact-copy reveal"><p class="eyebrow">06 / Kontakt</p><h2>Ihr Projekt<br><span>beginnt hier.</span></h2><p>Beratung · Planung · Ausführung. Wir sind gerne für Sie da.</p><div class="contact-details"><div><span>RUFEN SIE UNS AN</span><a href="tel:067643646">06764 – 3646 ↗</a></div><div><span>SCHREIBEN SIE UNS</span><a href="mailto:info@krebs-fussbodenbau.de">info@krebs-fussbodenbau.de ↗</a></div><div><span>BESUCHEN SIE UNS</span><p>Am Fischlerbach 29<br>55494 Rheinböllen</p><p class="showroom-note"><strong>Bodenbelagsausstellung</strong><br>Besuchen Sie unsere kleine Ausstellung täglich bis 13:00 Uhr oder nach Terminvereinbarung.</p><a class="route-link" href="https://maps.google.de/maps?q=Am+Fischlerbach+29,+55494+Rheinb%C3%B6llen" target="_blank" rel="noopener noreferrer">Route planen ↗</a></div></div></div>
         <div class="form-card">
           <form id="request-form" novalidate>
             <div class="form-top"><span>IHRE PROJEKTANFRAGE</span><span id="step-counter" aria-live="polite">SCHRITT 1 / 5</span></div>
@@ -229,6 +253,6 @@
   </footer>
   <section class="legal section-dark" id="impressum"><div class="wrap"><h2>Impressum</h2><p>Krebs Fussbodenbau GmbH<br>Am Fischlerbach 29<br>55494 Rheinböllen<br>Telefon: 06764 – 3646<br>E-Mail: info@krebs-fussbodenbau.de</p><p>Vertretungsberechtigter Geschäftsführer: [Name]<br>Umsatzsteuer-Identifikationsnummer: DE309863741</p><p><em>Hinweis: Die Angaben müssen vervollständigt und an die aktuelle Situation angepasst werden.</em></p></div></section>
   <section class="legal section-dark" id="datenschutz"><div class="wrap"><h2>Datenschutz</h2><p>Verantwortliche Stelle: Krebs Fussbodenbau GmbH, Am Fischlerbach 29, 55494 Rheinböllen.</p><p><em>Hinweis: Die Datenschutzerklärung muss vervollständigt und an die aktuelle Situation angepasst werden. Wir empfehlen die Prüfung durch eine Rechtsberatung oder Datenschutzfachkraft.</em></p></div></section>
-  <a class="mobile-contact" href="#kontakt">Projekt anfragen <span aria-hidden="true">↗</span></a>
+  <a class="mobile-contact" href="tel:067643646" aria-label="Krebs Fussbodenbau anrufen: 06764 3646"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.58.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.58 1 1 0 0 1-.25 1.02z"/></svg><span>Jetzt anrufen</span><strong>06764 – 3646</strong></a>
 </body>
 </html>
