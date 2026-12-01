@@ -436,7 +436,10 @@
 
   <script>
     (function(){
-      // Gleicht die linke und rechte Kante beider Logozeilen exakt an – auch nach einem Wechsel der Viewportbreite.\n      function alignBrandWordmarks(){document.querySelectorAll('.brand').forEach(function(brand){const top=brand.querySelector('.brand-name');const bottom=brand.querySelector('.brand-sub');const stack=brand.querySelector(':scope > span:first-child');if(!top||!bottom||!stack)return;top.style.transform='none';bottom.style.transform='none';const topWidth=top.getBoundingClientRect().width;const bottomWidth=bottom.getBoundingClientRect().width;const target=Math.max(topWidth,bottomWidth);if(topWidth>0&&bottomWidth>0){top.style.transform='scaleX('+(target/topWidth)+')';bottom.style.transform='scaleX('+(target/bottomWidth)+')';stack.style.width=target+'px';}});}\n      alignBrandWordmarks();window.addEventListener('resize',alignBrandWordmarks);\n      const menuButton=document.getElementById('menu-button');
+      // Gleicht die linke und rechte Kante beider Logozeilen exakt an – auch nach einem Wechsel der Viewportbreite.
+      function alignBrandWordmarks(){document.querySelectorAll('.brand').forEach(function(brand){const top=brand.querySelector('.brand-name');const bottom=brand.querySelector('.brand-sub');const stack=brand.querySelector(':scope > span:first-child');if(!top||!bottom||!stack)return;top.style.transform='none';bottom.style.transform='none';const topWidth=top.getBoundingClientRect().width;const bottomWidth=bottom.getBoundingClientRect().width;const target=Math.max(topWidth,bottomWidth);if(topWidth>0&&bottomWidth>0){top.style.transform='scaleX('+(target/topWidth)+')';bottom.style.transform='scaleX('+(target/bottomWidth)+')';stack.style.width=target+'px';}});}
+      alignBrandWordmarks();window.addEventListener('resize',alignBrandWordmarks);
+      const menuButton=document.getElementById('menu-button');
       const nav=document.getElementById('main-nav');
       menuButton.addEventListener('click',function(){
         const open=menuButton.getAttribute('aria-expanded')!=='true';
@@ -525,7 +528,8 @@
           '',
           'Nachricht:',
           (data.get('message')||'')
-        ].join('\r\n');
+        ].join('\r
+');
         const subject='Projektanfrage über die Website';
         document.getElementById('form-status').textContent='Ihr E-Mail-Programm sollte sich jetzt mit Ihrer vorbereiteten Anfrage öffnen.';
         window.location.href='mailto:info@krebs-fussbodenbau.de?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
