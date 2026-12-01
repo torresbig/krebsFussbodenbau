@@ -87,8 +87,11 @@
     /* Beide Logo-Zeilen exakt links und rechts bündig ausrichten. */
     .brand>span{display:block;width:max-content}
     .brand small{display:block;width:max-content;font-size:12px;letter-spacing:.11em;margin-top:5px;white-space:nowrap}
-    .brand strong{display:block;width:100%;transform:none;text-align:justify;text-align-last:justify}
-    @media(max-width:600px){.brand small{font-size:10px}}
+    .brand strong{display:block;width:100%;transform:scaleX(1.4382);transform-origin:left center}
+    @media(max-width:600px){
+      .brand small{font-size:10px}
+      .brand strong{transform:scaleX(1.4074)}
+    }
     .hero-tagline{letter-spacing:.04em}
     .section-heading>p,.about-copy>p:not(.eyebrow),.area-copy>p:not(.eyebrow),.contact-copy>p:not(.eyebrow){max-width:560px}
     .service-body p,.service-small p{line-height:1.65}
