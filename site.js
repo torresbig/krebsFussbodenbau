@@ -115,19 +115,71 @@ moreButton.addEventListener('click', () => {
   moreButton.hidden = true;
   gallery.querySelectorAll('.gallery-item')[4].focus();
 });
+let activeGalleryIndex = 0;
+
+/**
+ * Öffnet ein Galeriebild und aktualisiert Bildunterschrift sowie Positionsanzeige.
+ * Die Bildliste wird bei jedem Wechsel neu aus der Galerie gelesen, damit auch
+ * nachgeladene Bilder über „Weitere Bilder ansehen“ berücksichtigt werden.
+ */
+function showGalleryImage(index) {
+  const items = [...gallery.querySelectorAll('.gallery-item')];
+  if (!items.length) return;
+  activeGalleryIndex = (index + items.length) % items.length;
+  const item = items[activeGalleryIndex];
+  lightboxImage.src = item.dataset.image;
+  lightboxImage.alt = item.dataset.alt || '';
+  lightbox.querySelector('p').textContent = item.dataset.alt || '';
+  lightbox.querySelector('.lightbox-counter').textContent = `${activeGalleryIndex + 1} / ${items.length}`;
+}
+
+/** Wechselt innerhalb der Galerie zum vorherigen oder nächsten Bild. */
+function moveGalleryImage(direction) {
+  const items = gallery.querySelectorAll('.gallery-item');
+  if (!items.length) return;
+  showGalleryImage(activeGalleryIndex + direction);
+}
+
 gallery.addEventListener('click', (event) => {
   const button = event.target.closest('.gallery-item');
   if (!button) return;
-  lightboxImage.src = button.dataset.image;
-  lightboxImage.alt = button.dataset.alt;
-  lightbox.querySelector('p').textContent = button.dataset.alt;
+  const items = [...gallery.querySelectorAll('.gallery-item')];
+  showGalleryImage(items.indexOf(button));
   lightbox.showModal();
 });
+lightbox.querySelector('.lightbox-prev').addEventListener('click', () => moveGalleryImage(-1));
+lightbox.querySelector('.lightbox-next').addEventListener('click', () => moveGalleryImage(1));
 lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
 lightbox.addEventListener('click', (event) => {
   if (event.target === lightbox) lightbox.close();
 });
-lightbox.addEventListener('close', () => lightboxImage.removeAttribute('src'));
+
+/* Pfeiltasten links/rechts funktionieren zusätzlich zur Navigation per Buttons. */
+lightbox.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    moveGalleryImage(-1);
+  } else if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    moveGalleryImage(1);
+  }
+});
+
+/* Auf Touchscreens kann innerhalb der Großansicht zum nächsten Bild gewischt werden. */
+let touchStartX = 0;
+lightbox.addEventListener('touchstart', (event) => {
+  touchStartX = event.changedTouches[0].clientX;
+}, { passive: true });
+lightbox.addEventListener('touchend', (event) => {
+  const difference = event.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(difference) < 45) return;
+  moveGalleryImage(difference < 0 ? 1 : -1);
+}, { passive: true });
+
+lightbox.addEventListener('close', () => {
+  lightboxImage.removeAttribute('src');
+  activeGalleryIndex = 0;
+});
 
 const form = document.getElementById('request-form');
 const formSteps = [...form.querySelectorAll('.form-step')];
