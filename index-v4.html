@@ -25,6 +25,74 @@
 @media(max-width:950px){.nav{gap:13px;font-size:9px}.nav a:nth-child(2),.nav a:nth-child(5){display:none}.service-row{grid-template-columns:60px 1fr 1.2fr;gap:16px}.service-link{grid-column:2/-1;justify-self:start}.footer-grid{grid-template-columns:1.2fr 1fr 1fr}.footer-grid>div:last-child{grid-column:2}}
 @media(max-width:680px){:root{--gutter:20px}.header-inner{height:70px}.brand-word{font-size:20px}.brand-sub{font-size:8px} .brand img{width:31px;height:31px}.menu{display:block}.nav{position:absolute;top:70px;right:0;left:0;display:none;align-items:stretch;gap:0;padding:10px 20px 18px;background:var(--paper);border-bottom:1px solid var(--line)}.nav.open{display:flex;flex-direction:column}.nav a,.nav a:nth-child(2),.nav a:nth-child(5){display:block;padding:13px 0;border-bottom:1px solid var(--line);font-size:11px}.nav .nav-contact{margin-top:10px;padding:14px;text-align:center}.hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:65px var(--gutter) 45px}.hero h1{font-size:clamp(66px,17vw,105px)}.hero-visual{min-height:400px;height:60vw;max-height:500px}.hero-stamp{left:16px;bottom:20px;width:108px;height:108px;border-width:7px;font-size:9px}.hero-caption{right:18px;bottom:17px;font-size:8px}.hero-foot{position:static;gap:10px;padding:12px 18px;font-size:7px}.ticker-track{justify-content:flex-start;gap:18px;padding:13px;font-size:8px}.section{padding:72px 0}h2{font-size:clamp(42px,12vw,65px)}.intro{grid-template-columns:1fr;gap:32px}.big-number{font-size:125px}.principles{grid-template-columns:1fr 1fr;margin-top:38px}.principle{min-height:130px;padding:16px 12px 16px 0}.principle:not(:first-child){padding-left:12px}.principle:nth-child(2){border-right:0}.principle:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.principle:nth-child(4){border-top:1px solid var(--line)}.services-head,.process-head{grid-template-columns:1fr;gap:18px;margin-bottom:34px}.service-row{grid-template-columns:40px 1fr;gap:9px 13px;padding:22px 0}.service-row h3{font-size:22px}.service-row p{grid-column:2;font-size:11px}.service-link{grid-column:2}.steps{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);margin-left:7px}.step,.step:not(:first-child){min-height:135px;padding:0 0 23px 24px;border:0}.step:before,.step:not(:first-child):before{top:0;left:-8px}.step h3{margin:12px 0 7px}.project-types{grid-template-columns:1fr}.project-type{min-height:370px}.project-type+.project-type{border-top:1px solid #ffffff60;border-left:0}.gallery-head{display:block}.gallery-head .section-intro{margin-top:18px}.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:200px 165px 190px}.gallery-item:first-child{grid-row:auto;grid-column:1/-1}.gallery-item:nth-child(4){grid-column:1/-1}.gallery-tag{right:7px;bottom:7px;left:7px;padding:8px;font-size:8px}.lightbox{padding:18px}.lightbox-prev{left:0}.lightbox-next{right:0}.reviews-head{grid-template-columns:1fr;gap:18px}.review-cards{grid-template-columns:1fr}.rating-panel{gap:14px}.region{grid-template-columns:1fr;gap:25px}.region-map{height:270px}.contact-layout{grid-template-columns:1fr;gap:35px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-bottom{align-items:stretch;flex-direction:column}.form-bottom .btn{width:100%}.footer-grid{grid-template-columns:1fr 1fr;gap:25px}.footer-grid>div:first-child{grid-column:1/-1}.footer-grid>div:last-child{grid-column:auto}.footer-bottom{flex-direction:column;gap:8px}.mobile-call{position:fixed;z-index:30;right:0;bottom:0;left:0;display:flex;justify-content:space-between;align-items:center;min-height:61px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--orange);color:var(--ink);font-size:10px;font-weight:900;text-transform:uppercase;box-shadow:0 -8px 24px #1113}body{padding-bottom:61px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Lesbarkeit und Kartenlayout: ruhigere Grüntöne, stärkere Kontraste und größere Schrift. */
+:root{--paper:#f4f5f0;--white:#ffffff;--ink:#17231c;--muted:#4e5d53;--line:#c5cec5;--blue:#315d48;--orange:#b5cbb9;--dark:#17251e}
+.topline{background:#315d48}
+.hero h1 span,.intro-copy h2 span{color:#315d48}
+.section-label,.rating-stars,.service-number,.step-num{color:#315d48}
+.btn{background:#315d48;border-color:#315d48;font-size:12px}
+.btn-outline{background:transparent;color:#315d48}
+.btn:hover,.btn-outline:hover{background:#244735;color:#fff}
+.nav .nav-contact{background:#315d48}
+.service-row{grid-template-columns:82px minmax(210px,.85fr) 1.15fr 180px;gap:26px;min-height:160px;padding:27px 22px;border:1px solid #53675b;background:#22342a}
+.service-row+.service-row{border-top:0}
+.service-row h3{font-size:clamp(23px,2.7vw,36px);line-height:1.12}
+.service-row p{color:#e0e8e1;font-size:15px;line-height:1.75}
+.service-number{font-size:13px;color:#c6ddca}
+.service-link{justify-self:end;padding:12px 0;border-bottom:2px solid #b5cbb9;color:#fff;font-size:12px;letter-spacing:.04em}
+.service-link:hover{color:#d5e6d8;border-color:#d5e6d8}
+.service-tags span{font-size:11px;color:#f0f4f0;border-color:#91a99a}
+.steps{gap:16px;border:0}
+.step,.step:not(:first-child){min-height:220px;padding:28px;background:#fff;border:1px solid #c5cec5}
+.step:before,.step:not(:first-child):before{top:-7px;left:25px}
+.step h3{font-size:clamp(22px,2.4vw,30px)}
+.step p{font-size:15px;line-height:1.8;color:#46554b}
+.principles{gap:12px;border:0}
+.principle,.principle:not(:first-child){min-height:170px;padding:22px;background:#fff;border:1px solid #c5cec5}
+.principle h3{font-size:16px}
+.principle p{font-size:14px;line-height:1.7;color:#46554b}
+.review-card{min-height:200px;padding:30px;background:#fff;border:1px solid #c5cec5;box-shadow:0 8px 24px #17251e0b}
+.review-card blockquote{font-size:clamp(21px,2.2vw,29px);line-height:1.35;color:#17231c}
+.review-card p{font-size:12px;color:#46554b}
+.rating-meta strong{font-size:14px}
+.rating-meta small{font-size:13px;color:#46554b}
+.reviews-note{font-size:12px;color:#46554b}
+.region{background:#c9d8cb}
+.region-list li{font-size:11px;border-color:#52695a;color:#243b2c}
+.region-copy p:not(.section-label){font-size:16px;color:#243b2c}
+.hero-text,.intro-copy p{font-size:16px;color:#35473b;line-height:1.9}
+.section-intro{font-size:16px;color:#e3eae4}
+.process-head .section-intro,.gallery-head .section-intro,.reviews-head .section-intro{color:#46554b}
+.footer-links,.footer-brand p{font-size:13px}
+.footer h3{font-size:11px}
+.form-bottom small{font-size:11px}
+.gallery-tag{font-size:11px;padding:13px 15px}
+.gallery-tag b{display:none}
+@media(max-width:950px){
+ .service-row{grid-template-columns:60px 1fr;gap:12px 18px}
+ .service-row p{grid-column:2;font-size:14px}
+ .service-link{grid-column:2;justify-self:start}
+ .steps{grid-template-columns:1fr}
+ .step,.step:not(:first-child){min-height:0;padding:24px 24px 24px 46px}
+ .step:before,.step:not(:first-child):before{top:27px;left:20px}
+}
+@media(max-width:680px){
+ .service-row{grid-template-columns:42px minmax(0,1fr);padding:20px 16px;gap:10px 12px}
+ .service-row h3{font-size:23px}
+ .service-row p{font-size:14px}
+ .service-link{font-size:12px}
+ .principles{gap:8px}
+ .principle,.principle:not(:first-child){min-height:145px;padding:15px}
+ .principle h3{font-size:14px}
+ .principle p{font-size:13px}
+ .step,.step:not(:first-child){padding:22px 18px 22px 43px}
+ .step:before,.step:not(:first-child):before{left:16px}
+ .review-card{padding:22px}
+ .review-card blockquote{font-size:22px}
+ .review-card p{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -42,12 +110,12 @@
 </section>
 <div class="ticker" aria-label="Unsere Leistungen"><div class="ticker-track"><span>Estricharbeiten</span><span>Bodenbeläge</span><span>Bautrocknung</span><span>Geräteverleih</span><span>Persönliche Beratung</span></div></div>
 <section class="section" id="unternehmen"><div class="wrap">
-<div class="intro"><div class="reveal"><p class="section-label"><b>01</b> Das Unternehmen</p><span class="big-number" style="font-size:clamp(65px,10vw,130px);letter-spacing:-.08em">GUT.</span><span class="since">Von der Beratung bis zur Ausführung</span></div>
+<div class="intro"><div class="reveal"><p class="section-label"> Das Unternehmen</p><span class="big-number" style="font-size:clamp(65px,10vw,130px);letter-spacing:-.08em">GUT.</span><span class="since">Von der Beratung bis zur Ausführung</span></div>
 <div class="intro-copy reveal"><h2>Ein gutes Ergebnis<br>beginnt <span>darunter.</span></h2><p>Krebs Fussbodenbau aus Rheinböllen begleitet private Bauherren, Unternehmen und größere Bauvorhaben – mit einem klaren Blick fürs Detail und einem Ansprechpartner für Estrich und Bodenbelag.</p><p>Ob Neubau, Sanierung oder einzelne Räume: Wir hören zu, beraten persönlich und stimmen Material und Ausführung auf das jeweilige Projekt ab.</p><p class="statement">Persönlich beraten · Sorgfältig planen · Präzise arbeiten · Verlässlich begleiten</p></div></div>
 <div class="principles"><article class="principle reveal"><span>01</span><h3>Persönlich beraten</h3><p>Wir hören zu und finden gemeinsam die passende Lösung.</p></article><article class="principle reveal"><span>02</span><h3>Sorgfältig planen</h3><p>Material und Ausführung passend zum Vorhaben.</p></article><article class="principle reveal"><span>03</span><h3>Präzise arbeiten</h3><p>Sauberes Handwerk bis ins Detail.</p></article><article class="principle reveal"><span>04</span><h3>Verlässlich begleiten</h3><p>Ein Ansprechpartner für Ihre Projektfragen.</p></article></div>
 </div></section>
 <section class="section services" id="leistungen"><div class="wrap">
-<div class="services-head reveal"><div><p class="section-label"><b>02</b> Was wir machen</p><h2>Vier Bereiche.<br><span>Ein Team.</span></h2></div><p class="section-intro">Von der Grundlage bis zur fertigen Oberfläche: Wir kümmern uns um unterschiedliche Aufgaben rund um Boden, Estrich und Trocknung. Für Neubau, Sanierung, Privat und Gewerbe.</p></div>
+<div class="services-head reveal"><div><p class="section-label"> Was wir machen</p><h2>Vier Bereiche.<br><span>Ein Team.</span></h2></div><p class="section-intro">Von der Grundlage bis zur fertigen Oberfläche: Wir kümmern uns um unterschiedliche Aufgaben rund um Boden, Estrich und Trocknung. Für Neubau, Sanierung, Privat und Gewerbe.</p></div>
 <div class="service-list">
 <article class="service-row reveal" id="bodenbelaege"><span class="service-number">01 / 04</span><h3>Bodenbeläge</h3><p>Fertigparkett · Massivholz · Vinyl · Designboden · Microzement · Sichtspachtel · Teppich · Linoleum · PVC/CV · Kork · Laminat · Epoxidharz · PU</p><a class="service-link" href="#kontakt">Bodenbelag anfragen</a></article>
 <article class="service-row reveal" id="estrich"><span class="service-number">02 / 04</span><h3>Estricharbeiten</h3><p>Neubau · Sanierung · Untergrundvorbereitung · Bodenaufbau</p><a class="service-link" href="#kontakt">Estrich anfragen</a></article>
@@ -56,7 +124,7 @@
 </div><div class="service-tags"><span>Alles aus einer Hand</span><span>Privat &amp; Gewerbe</span><span>Kleine &amp; große Projekte</span><span>Beratung vor Ort</span></div>
 </div></section>
 <section class="section process" id="ablauf"><div class="wrap">
-<div class="process-head reveal"><div><p class="section-label"><b>03</b> Schicht für Schicht</p><h2>So entsteht<br>Ihr <em>Boden.</em></h2></div><p class="section-intro">Vom tragfähigen Untergrund bis zum fertigen Belag: Jede Schicht erfüllt ihre Aufgabe. Das Zusammenspiel entscheidet über das Ergebnis.</p></div>
+<div class="process-head reveal"><div><p class="section-label"> Schicht für Schicht</p><h2>So entsteht<br>Ihr <em>Boden.</em></h2></div><p class="section-intro">Vom tragfähigen Untergrund bis zum fertigen Belag: Jede Schicht erfüllt ihre Aufgabe. Das Zusammenspiel entscheidet über das Ergebnis.</p></div>
 <div class="steps"><article class="step reveal"><span class="step-num">SCHRITT 01</span><h3>Estrich einbringen.</h3><p>Der ebene, belastbare Untergrund, auf dem alles Weitere aufbaut.</p></article><article class="step reveal"><span class="step-num">SCHRITT 02</span><h3>Dämmung verlegen.</h3><p>Die Dämmschicht sorgt für Ruhe und ein angenehmes Raumklima.</p></article><article class="step reveal"><span class="step-num">SCHRITT 03</span><h3>Belag verlegen.</h3><p>Parkett, Vinyl oder Laminat: sauber verlegt bis in jede Ecke.</p></article></div>
 </div></section>
 <section class="project-types" id="projekte">
@@ -64,26 +132,26 @@
 <article class="project-type"><img src="img/new/optimized/IMG_9362.jpg" alt="Bodenbelag in einem privaten Wohnbereich" loading="lazy" width="1200" height="900"><div class="project-type-copy"><span>Kleine &amp; private Projekte</span><h3>Für Räume zum Wohlfühlen.</h3><p>Privat · Neubau · Renovierung · individuelle Böden</p></div></article>
 </section>
 <section class="section" id="einblicke"><div class="wrap">
-<div class="gallery-head reveal"><div><p class="section-label"><b>04</b> Ausgewählte Arbeiten</p><h2>Einblicke in<br><em>unsere Projekte.</em></h2></div><p class="section-intro">Unterschiedliche Räume, Materialien und Einsatzbereiche. Die Bilder zeigen ausgewählte Arbeiten aus unserem Alltag.</p></div>
+<div class="gallery-head reveal"><div><p class="section-label"> Ausgewählte Arbeiten</p><h2>Einblicke in<br><em>unsere Projekte.</em></h2></div><p class="section-intro">Unterschiedliche Räume, Materialien und Einsatzbereiche. Die Bilder zeigen ausgewählte Arbeiten aus unserem Alltag.</p></div>
 <div class="gallery-grid" id="gallery">
-<button class="gallery-item" type="button" data-src="img/new/optimized/IMG_3891.jpg" data-alt="Heller Boden in einem modernen Wohnraum"><img src="img/new/optimized/IMG_3891.jpg" alt="Heller Boden in einem modernen Wohnraum" loading="lazy"><span class="gallery-tag">Wohnräume <b>01</b></span></button>
-<button class="gallery-item" type="button" data-src="img/new/optimized/IMG_2398.jpg" data-alt="Boden in Fischgrätoptik"><img src="img/new/optimized/IMG_2398.jpg" alt="Boden in Fischgrätoptik" loading="lazy"><span class="gallery-tag">Details <b>02</b></span></button>
-<button class="gallery-item" type="button" data-src="img/new/optimized/IMG_3994.jpg" data-alt="Bodenbelag in einem Gastraum"><img src="img/new/optimized/IMG_3994.jpg" alt="Bodenbelag in einem Gastraum" loading="lazy"><span class="gallery-tag">Gewerbe <b>03</b></span></button>
-<button class="gallery-item" type="button" data-src="img/new/optimized/IMG_1839.jpg" data-alt="Heller Boden in einem Wohnbereich"><img src="img/new/optimized/IMG_1839.jpg" alt="Heller Boden in einem Wohnbereich" loading="lazy"><span class="gallery-tag">Böden zum Leben <b>04</b></span></button>
+<button class="gallery-item" type="button" data-src="img/new/optimized/IMG_3891.jpg" data-alt="Heller Boden in einem modernen Wohnraum"><img src="img/new/optimized/IMG_3891.jpg" alt="Heller Boden in einem modernen Wohnraum" loading="lazy"><span class="gallery-tag">Wohnräume </span></button>
+<button class="gallery-item" type="button" data-src="img/new/optimized/IMG_2398.jpg" data-alt="Boden in Fischgrätoptik"><img src="img/new/optimized/IMG_2398.jpg" alt="Boden in Fischgrätoptik" loading="lazy"><span class="gallery-tag">Details </span></button>
+<button class="gallery-item" type="button" data-src="img/new/optimized/IMG_3994.jpg" data-alt="Bodenbelag in einem Gastraum"><img src="img/new/optimized/IMG_3994.jpg" alt="Bodenbelag in einem Gastraum" loading="lazy"><span class="gallery-tag">Gewerbe </span></button>
+<button class="gallery-item" type="button" data-src="img/new/optimized/IMG_1839.jpg" data-alt="Heller Boden in einem Wohnbereich"><img src="img/new/optimized/IMG_1839.jpg" alt="Heller Boden in einem Wohnbereich" loading="lazy"><span class="gallery-tag">Böden zum Leben </span></button>
 </div></div></section>
 
 <section class="section reviews" id="bewertungen"><div class="wrap">
-<div class="reviews-head reveal"><div><p class="section-label"><b>05</b> Stimmen unserer Kunden</p><h2>Was Kunden<br><em>über uns sagen.</em></h2></div><p class="section-intro">Ein guter Eindruck entsteht nicht durch große Versprechen, sondern durch die Erfahrungen der Menschen, die mit uns gearbeitet haben.</p></div>
+<div class="reviews-head reveal"><div><p class="section-label"> Stimmen unserer Kunden</p><h2>Was Kunden<br><em>über uns sagen.</em></h2></div><p class="section-intro">Ein guter Eindruck entsteht nicht durch große Versprechen, sondern durch die Erfahrungen der Menschen, die mit uns gearbeitet haben.</p></div>
 <div class="rating-panel reveal"><div class="rating-score">5,0</div><div class="rating-meta"><div class="rating-stars" aria-label="5 von 5 Sternen">★★★★★</div><strong>Google-Bewertungen</strong><small>5,0 von 5 Sternen · 7 Bewertungen</small></div></div>
 <div class="review-cards"><article class="review-card reveal"><blockquote>„Kompetentes und sympathisches Team“</blockquote><p>Kundenstimme · Google</p></article><article class="review-card reveal"><blockquote>„Absolut faire Preise“</blockquote><p>Kundenstimme · Google</p></article></div>
 <p class="reviews-note">Die angezeigte Bewertung und Anzahl können sich mit neuen Rezensionen ändern. <a href="https://www.google.com/maps/search/?api=1&amp;query=Krebs-Fu%C3%9Fbodenbau+GmbH+Rheinb%C3%B6llen" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Alle Google-Bewertungen ansehen</a>.</p>
 </div></section>
 <section class="section region" id="region"><div class="wrap" style="display:contents">
-<div class="region-copy reveal"><p class="section-label"><b>06</b> Unser Einsatzgebiet</p><h2>Hier sind<br>wir <em>unterwegs.</em></h2><p>Unser Standort ist Rheinböllen. Von hier aus betreuen wir Projekte in der näheren Umgebung und – je nach Vorhaben – auch darüber hinaus.</p><ul class="region-list"><li>Rheinböllen &amp; Umgebung</li><li>Koblenz</li><li>Frankfurt</li><li>Trier</li><li>Kaiserslautern</li><li>Köln</li><li>Mainz</li></ul><a class="btn btn-outline" href="#kontakt">Projektstandort besprechen</a></div>
+<div class="region-copy reveal"><p class="section-label"> Unser Einsatzgebiet</p><h2>Hier sind<br>wir <em>unterwegs.</em></h2><p>Unser Standort ist Rheinböllen. Von hier aus betreuen wir Projekte in der näheren Umgebung und – je nach Vorhaben – auch darüber hinaus.</p><ul class="region-list"><li>Rheinböllen &amp; Umgebung</li><li>Koblenz</li><li>Frankfurt</li><li>Trier</li><li>Kaiserslautern</li><li>Köln</li><li>Mainz</li></ul><a class="btn btn-outline" href="#kontakt">Projektstandort besprechen</a></div>
 <div class="region-map reveal"><img src="img/gebiet/einzugsgebiet.png" alt="Karte des Einzugsgebiets rund um Rheinböllen mit Köln, Frankfurt, Trier und Kaiserslautern" loading="lazy" width="900" height="650"></div>
 </div></section>
 <section class="section contact" id="kontakt"><div class="wrap contact-layout">
-<div class="contact-copy reveal"><p class="section-label"><b>07</b> Kontakt</p><h2>Was haben<br>Sie <span>vor?</span></h2><p>Erzählen Sie uns kurz von Ihrem Vorhaben. Wir freuen uns darauf, mehr darüber zu erfahren.</p>
+<div class="contact-copy reveal"><p class="section-label"> Kontakt</p><h2>Was haben<br>Sie <span>vor?</span></h2><p>Erzählen Sie uns kurz von Ihrem Vorhaben. Wir freuen uns darauf, mehr darüber zu erfahren.</p>
 <div class="contact-data"><div><small>RUFEN SIE UNS AN</small><a href="tel:067643646">06764 – 3646</a></div><div><small>SCHREIBEN SIE UNS</small><a href="mailto:info@krebs-fussbodenbau.de">info@krebs-fussbodenbau.de</a></div><div><small>BESUCHEN SIE UNS</small><p>Am Fischlerbach 29<br>55494 Rheinböllen</p><p class="showroom-note"><strong>Bodenbelagsausstellung:</strong> täglich bis 13:00 Uhr oder nach Terminvereinbarung.</p><a href="https://maps.google.de/maps?q=Am+Fischlerbach+29,+55494+Rheinb%C3%B6llen" target="_blank" rel="noopener noreferrer">Route planen</a></div></div></div>
 <form class="contact-form reveal" id="contact-form"><div class="form-title"><strong>Ihre Projektanfrage</strong><span>Unverbindlich &amp; persönlich</span></div>
 <div class="form-grid"><div class="field"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" required maxlength="120"></div><div class="field"><label for="phone">Telefon</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="50"></div><div class="field"><label for="email">E-Mail-Adresse *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div><div class="field"><label for="service">Worum geht es?</label><select id="service" name="service"><option value="">Bitte auswählen</option><option>Estricharbeiten</option><option>Bodenbeläge</option><option>Bautrocknung</option><option>Geräteverleih</option><option>Komplettprojekt</option><option>Sonstiges</option></select></div><div class="field full"><label for="message">Ihre Nachricht *</label><textarea id="message" name="message" required maxlength="1800" placeholder="Ein paar Stichpunkte zu Ihrem Vorhaben reichen völlig aus."></textarea></div></div>
