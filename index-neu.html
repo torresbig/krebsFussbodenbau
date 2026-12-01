@@ -80,8 +80,40 @@
 
   <style>
     /* Eigenständige Gestaltung nur für index-neu.html – die Bestandsseiten bleiben unberührt. */
-    .service-keywords{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 28px}
-    .service-keywords span{padding:9px 14px;border:1px solid #d8ddd3;border-radius:30px;background:#fff;color:#3f5140;font-size:12px;font-weight:700;letter-spacing:.01em}
+    /* Die vier Leistungsaussagen als lockere, platzsparende Typografie statt Button-Pills. */
+    .service-keywords{
+      display:grid;
+      grid-template-columns:repeat(12,minmax(0,1fr));
+      align-items:center;
+      gap:5px 12px;
+      margin:0 0 24px;
+      padding:0;
+    }
+    .service-keywords span{
+      display:block;
+      width:max-content;
+      max-width:100%;
+      padding:0;
+      border:0;
+      border-radius:0;
+      background:transparent;
+      font-size:clamp(11px,1.05vw,14px);
+      line-height:1.35;
+      font-weight:800;
+      letter-spacing:.045em;
+    }
+    .service-keywords span:nth-child(1){grid-column:1 / span 5;color:#566a4e}
+    .service-keywords span:nth-child(2){grid-column:8 / span 5;justify-self:end;color:#a0a69a}
+    .service-keywords span:nth-child(3){grid-column:3 / span 7;color:#292d26}
+    .service-keywords span:nth-child(4){grid-column:9 / span 4;justify-self:end;color:#7e9272}
+    @media(max-width:600px){
+      .service-keywords{gap:7px 5px;margin-bottom:20px}
+      .service-keywords span{font-size:10px;letter-spacing:.025em}
+      .service-keywords span:nth-child(1){grid-column:1 / span 7}
+      .service-keywords span:nth-child(2){grid-column:7 / span 6}
+      .service-keywords span:nth-child(3){grid-column:2 / span 8}
+      .service-keywords span:nth-child(4){grid-column:8 / span 5}
+    }
 
     .brand img{filter:brightness(0) saturate(100%) invert(40%) sepia(10%) saturate(900%) hue-rotate(60deg) brightness(90%) contrast(85%)}
     /* Beide Logo-Zeilen exakt links und rechts bündig ausrichten. */
@@ -344,6 +376,45 @@
   }
   window.addEventListener('load', alignBrandLines);
   window.addEventListener('resize', alignBrandLines);
+})();
+</script>
+
+
+<script>
+/**
+ * Hält die aktuelle Seitenposition beim Öffnen und Schließen der Galerie fest.
+ * Das native Dialogfenster kann beim Wiederherstellen des Fokus auf das
+ * angeklickte Galeriebild scrollen; deshalb wird die Position danach korrigiert.
+ */
+(function () {
+  var gallery = document.querySelector('.gallery');
+  var lightbox = document.querySelector('.lightbox');
+  if (!gallery || !lightbox) return;
+
+  var galleryScrollPosition = 0;
+
+  function restoreGalleryScroll() {
+    window.requestAnimationFrame(function () {
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, galleryScrollPosition);
+      window.requestAnimationFrame(function () {
+        document.documentElement.style.removeProperty('scroll-behavior');
+        window.scrollTo(0, galleryScrollPosition);
+      });
+    });
+  }
+
+  /* Capture läuft vor dem Öffnen in site.js und merkt die tatsächliche Position. */
+  gallery.addEventListener('click', function (event) {
+    if (event.target.closest('.gallery-item')) {
+      galleryScrollPosition = window.scrollY;
+      window.requestAnimationFrame(function () {
+        if (lightbox.open) restoreGalleryScroll();
+      });
+    }
+  }, true);
+
+  lightbox.addEventListener('close', restoreGalleryScroll);
 })();
 </script>
 
