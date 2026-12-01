@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Krebs Fussbodenbau — Meisterbetrieb Rheinböllen</title>
+  <title>Krebs Fussbodenbau — Ihr Ansprechpartner für Estrich und Bodenbeläge Rheinböllen</title>
   <meta name="description" content="Krebs Fussbodenbau GmbH — Bodenbeläge, Estricharbeiten, Bautrocknung und Verleih in Rheinböllen und Umgebung.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,7 +207,7 @@
     <img class="hero-image" src="img/new/optimized/IMG_3891.jpg" alt="" fetchpriority="high">
     <div class="hero-overlay"></div>
     <div class="hero-content reveal reveal-delay-1">
-      <span class="hero-kicker">Meisterbetrieb seit 1995</span>
+      <span class="hero-kicker">Estrich & Bodenbeläge in Rheinböllen</span>
       <h1>Böden, die bleiben.</h1>
       <p class="hero-subtitle">Handverlegte Bodenbeläge, präzise Estricharbeiten und professionelle Bautrocknung in Rheinböllen und der gesamten Region.</p>
       <div class="hero-actions">
@@ -232,7 +232,7 @@
         </div>
         <div class="about-content reveal reveal-delay-3">
           <h3>Ihr Partner für erstklassige Böden</h3>
-          <p>Die Krebs Fussbodenbau GmbH ist Ihr erfahrener Meisterbetrieb in Rheinböllen. Wir verbinden traditionelles Handwerk mit modernen Techniken, um Böden zu schaffen, die nicht nur schön aussehen, sondern auch halten, was sie versprechen.</p>
+          <p>Die Krebs Fussbodenbau GmbH ist Ihr erfahrener Ihr Ansprechpartner für Estrich und Bodenbeläge in Rheinböllen. Wir verbinden traditionelles Handwerk mit modernen Techniken, um Böden zu schaffen, die nicht nur schön aussehen, sondern auch halten, was sie versprechen.</p>
           <p>Von der ersten Beratung über die Materialauswahl bis zur fachgerechten Verlegung — wir begleiten Sie bei jedem Schritt.</p>
           <div class="about-stats">
             <div style="display: flex; flex-direction: column; gap: 0.25rem;">
@@ -331,7 +331,7 @@
         </div>
         <div class="einzugsgebiet-content reveal reveal-delay-3">
           <h3>Unser Einsatzgebiet</h3>
-          <p>Als lokaler Meisterbetrieb sind wir flexibel und schnell bei Ihnen vor Ort. Unser Einzugsgebiet umfasst Rheinland-Pfalz und die umliegenden Gemeinden.</p>
+          <p>Als lokaler Ihr Ansprechpartner für Estrich und Bodenbeläge sind wir flexibel und schnell bei Ihnen vor Ort. Unser Einzugsgebiet umfasst Rheinland-Pfalz und die umliegenden Gemeinden.</p>
           <ul class="service-area-list" style="list-style: none; padding: 0; margin: 0;">
             <li style="padding: 1rem 0; border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center;"><span style="font-weight: 600; color: var(--fg);">Koblenz •</span><span style="width: 10px; height: 10px; background: var(--accent); border-radius: 50%;"></span></li>
             <li style="padding: 1rem 0; border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; align-items: center;"><span style="font-weight: 600; color: var(--fg);">Frankfurt •</span><span style="width: 10px; height: 10px; background: var(--accent); border-radius: 50%;"></span></li>
@@ -415,7 +415,7 @@
             </span>
             <img class="brand-mark__crab" src="img/logo/krebs_gruen.png" alt="">
           </div>
-          <p style="margin-top: 1rem; color: var(--muted); font-size: 1rem;">Ihr Meisterbetrieb für Bodenbeläge und Estricharbeiten in Rheinböllen.</p>
+          <p style="margin-top: 1rem; color: var(--muted); font-size: 1rem;">Ihr Ihr Ansprechpartner für Estrich und Bodenbeläge für Bodenbeläge und Estricharbeiten in Rheinböllen.</p>
           <div style="margin-top: 2rem; text-align: center;">
             <button class="theme-toggle" id="theme-toggle-footer" aria-label="Hellmodus aktivieren">☀️ Hellmodus</button>
           </div>
@@ -651,5 +651,47 @@
     }
 
   </script>
+
+<script>
+/**
+ * Richtet beide Textzeilen des Firmenlogos links und rechts bündig aus.
+ * Die Breite wird nach dem Laden und bei Größenänderungen neu berechnet.
+ */
+(function () {
+  function alignBrandLines() {
+    document.querySelectorAll('.brand, .brand-mark').forEach(function (brand) {
+      var top = brand.querySelector('.brand-name, .brand-word, .brand-mark__name, strong');
+      var bottom = brand.querySelector('.brand-sub, .brand-mark__subtitle, small');
+      var wrapper = brand.querySelector('.brand-mark__text') || brand.querySelector(':scope > span:first-child');
+      if (!top || !bottom || !wrapper) return;
+      top.style.display = 'block';
+      bottom.style.display = 'block';
+      top.style.width = 'max-content';
+      bottom.style.width = 'max-content';
+      top.style.whiteSpace = 'nowrap';
+      bottom.style.whiteSpace = 'nowrap';
+      top.style.transform = 'none';
+      bottom.style.transform = 'none';
+      var topWidth = top.getBoundingClientRect().width;
+      var bottomWidth = bottom.getBoundingClientRect().width;
+      var target = Math.max(topWidth, bottomWidth);
+      if (!topWidth || !bottomWidth || !target) return;
+      top.style.transformOrigin = 'left center';
+      bottom.style.transformOrigin = 'left center';
+      top.style.transform = 'scaleX(' + target / topWidth + ')';
+      bottom.style.transform = 'scaleX(' + target / bottomWidth + ')';
+      wrapper.style.width = target + 'px';
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', alignBrandLines, { once: true });
+  } else {
+    alignBrandLines();
+  }
+  window.addEventListener('load', alignBrandLines);
+  window.addEventListener('resize', alignBrandLines);
+})();
+</script>
+
 </body>
 </html>
