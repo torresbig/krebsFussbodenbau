@@ -40,6 +40,25 @@
     .button:hover{background:var(--moss)}
     .note{margin-top:26px;padding:17px 19px;border-left:3px solid var(--moss);background:#e7ece5;color:#465449;font-size:13px}
     footer{padding:22px;text-align:center;color:var(--muted);font-size:11px}
+    .checklist-section{margin-top:42px;padding-top:34px;border-top:1px solid var(--line)}
+    .checklist-intro{max-width:850px;margin:0 0 22px;color:var(--muted)}
+    .checklist-section h2{margin:0 0 8px;font-size:clamp(25px,3vw,34px);letter-spacing:-.035em}
+    .checklist-section h3{margin:0 0 12px;font-size:17px}
+    .checklist-legend{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+    .task-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:3px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+    .task-ai{background:#e2eee7;color:#28583b}
+    .task-owner{background:#f5e8df;color:#874522}
+    .task-together{background:#e5eaf2;color:#344f76}
+    .checklist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .check-card{padding:20px 21px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px #20352808}
+    .check-card.full{grid-column:1/-1}
+    .check-card ul{margin:0;padding-left:19px}
+    .check-card li{margin:0 0 11px;padding-left:2px}
+    .check-card li:last-child{margin-bottom:0}
+    .task-note{margin-top:18px;padding:16px 18px;background:#e7ece5;border-left:3px solid var(--moss);color:#465449;font-size:13px}
+    .checklist-foot{margin-top:18px;color:var(--muted);font-size:12px}
+    @media(max-width:760px){.checklist-grid{grid-template-columns:1fr}.check-card.full{grid-column:auto}.check-card{padding:17px}}
+
     @media(max-width:760px){header{padding:36px 0}header .inner,main{width:min(100% - 32px,1320px)}.grid{grid-template-columns:1fr}.preview{height:300px}.preview-pane iframe{transform:scale(.125)}.mobile-pane iframe{transform:scale(.21)}}
   </style>
 </head>
@@ -105,6 +124,85 @@
       </ol>
       <strong>Wichtig:</strong> Erst nach diesen Punkten ist die Seite für die Indexierung freigegeben. Die Checkliste bleibt hier sichtbar, damit sie beim Umschalten nicht untergeht.
     </div>
+
+    <section class="checklist-section" id="launch-checklist" aria-labelledby="checklist-title">
+      <h2 id="checklist-title">Vor dem Livegang: Abschluss-Checkliste</h2>
+      <p class="checklist-intro">Diese Liste ist als gemeinsame Aufgabenübersicht für die Fertigstellung gedacht. Sie zeigt, was ich bei der technischen Umsetzung und Prüfung unterstützen kann und wo der Firmeninhaber selbst Angaben machen, Entscheidungen treffen oder etwas freigeben muss. Punkte erst abhaken, wenn sie tatsächlich erledigt und geprüft sind.</p>
+      <div class="checklist-legend" aria-label="Zuständigkeiten">
+        <span class="task-tag task-ai">KI / technische Umsetzung</span>
+        <span class="task-tag task-together">Gemeinsam prüfen</span>
+        <span class="task-tag task-owner">Inhaber / manuell erforderlich</span>
+      </div>
+
+      <div class="checklist-grid">
+        <article class="check-card">
+          <h3>1. Rechtliches und Datenschutz</h3>
+          <ul>
+            <li><span class="task-tag task-together">Gemeinsam prüfen</span><br>Impressum auf Vollständigkeit und Aktualität prüfen: korrekter Firmenname, Rechtsform, Anschrift, Kontaktangaben und weitere gesetzlich erforderliche Angaben.</li>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>Datenschutzerklärung anhand der tatsächlich eingesetzten Technik vorbereiten und prüfen helfen: Hosting, Server-Logs, Kontaktformular, eingebundene Dienste und gegebenenfalls Analysewerkzeuge.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Alle Angaben zum Unternehmen, den Abläufen und den eingesetzten Dienstleistern bestätigen. Rechtliche Texte bei Unsicherheit fachkundig prüfen lassen.</li>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>Cookies, externe Schriftarten, Karten, Videos, Tracking und sonstige Drittanbieter technisch erfassen und – falls erforderlich – eine passende Einwilligungslösung vorbereiten.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Entscheiden, welche externen Dienste tatsächlich gebraucht werden, und erforderliche Verträge bzw. Einstellungen beim Anbieter klären.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Nutzungsrechte für Fotos, Logos, Texte und andere Inhalte nachweisen. Bei abgebildeten Personen erforderliche Einwilligungen klären.</li>
+            <li><span class="task-tag task-together">Gemeinsam prüfen</span><br>Kontaktformular und Datenübertragung kontrollieren: Welche Daten werden erhoben, wohin werden sie gesendet und wie lange werden sie aufbewahrt?</li>
+            <li><span class="task-tag task-together">Gemeinsam prüfen</span><br>Prüfen, ob besondere Anforderungen zur Barrierefreiheit gelten. Das BFSG gilt seit 28. Juni 2025, enthält aber Ausnahmen – unter anderem für Kleinstunternehmen, die Dienstleistungen anbieten. Ob die Voraussetzungen erfüllt sind, muss anhand des konkreten Betriebs geklärt werden.</li>
+          </ul>
+        </article>
+
+        <article class="check-card">
+          <h3>2. Google und Suchmaschinen (SEO)</h3>
+          <ul>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>Seitentitel, Meta-Descriptions, Überschriften, interne Verlinkungen und Bild-Alt-Texte auf allen wichtigen Seiten optimieren.</li>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br><code>robots.txt</code> und <code>sitemap.xml</code> erstellen bzw. kontrollieren sowie Canonical-Adressen und Weiterleitungen prüfen.</li>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>Strukturierte Unternehmensdaten (Schema.org) ergänzen und technisch validieren.</li>
+            <li><span class="task-tag task-together">Gemeinsam prüfen</span><br>Regionale Suchbegriffe und Einsatzorte realistisch festlegen, zum Beispiel Fußbodenbau, Estrich und Bodenbeläge – nur dort, wo die Leistungen tatsächlich angeboten werden.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Google-Unternehmensprofil beanspruchen bzw. Zugriff bestätigen und Öffnungszeiten, Adresse, Telefonnummer, Leistungen und Bilder aktuell halten.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Google Search Console für die Domain einrichten und die Inhaberschaft bestätigen. Zugang und Bestätigung können nicht von der KI übernommen werden.</li>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>Nach Freigabe prüfen, ob die Live-Seite indexierbar ist, die Sitemap abrufbar ist und keine versehentlichen <code>noindex</code>- oder Blockierungsregeln aktiv sind.</li>
+            <li><span class="task-tag task-together">Gemeinsam prüfen</span><br>Nach Veröffentlichung wichtige URLs in der Search Console kontrollieren und gegebenenfalls die Indexierung anstoßen.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Echte Kundenbewertungen und aktuelle Unternehmensinformationen pflegen. Keine Bewertungen erfinden oder kaufen.</li>
+          </ul>
+        </article>
+
+        <article class="check-card">
+          <h3>3. Authentische Inhalte und Gestaltung</h3>
+          <ul>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>Texte auf Verständlichkeit, Rechtschreibung, natürliche Sprache und unnötige Werbe- oder KI-Floskeln prüfen.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Unternehmensgeschichte, tatsächliche Leistungen, Ausstellung, Arbeitsweise und Einzugsgebiet inhaltlich bestätigen.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Echte Fotos von Firma, Ausstellung, Mitarbeitern und abgeschlossenen Projekten bereitstellen und deren Verwendung freigeben.</li>
+            <li><span class="task-tag task-together">Gemeinsam prüfen</span><br>Darauf achten, dass keine erfundenen Referenzen, Projekte, Kundenstimmen, Auszeichnungen oder unbelegten Versprechen auf der Website stehen.</li>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>Gestaltung auf austauschbare KI-Muster, überladene Effekte, unnötige Animationen und uneinheitliche Elemente prüfen und gezielt verbessern.</li>
+            <li><span class="task-tag task-together">Gemeinsam prüfen</span><br>Desktop- und Smartphone-Ansicht gemeinsam durchsehen und die finale Version vom Inhaber freigeben lassen.</li>
+          </ul>
+        </article>
+
+        <article class="check-card">
+          <h3>4. Technik und Qualitätssicherung</h3>
+          <ul>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>HTML, CSS und JavaScript auf Fehler, fehlerhafte Links, fehlende Inhalte und technische Probleme prüfen.</li>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>Ladezeiten, Bildgrößen, mobile Darstellung, Kontraste, Alternativtexte und grundlegende Bedienbarkeit kontrollieren.</li>
+            <li><span class="task-tag task-together">Gemeinsam prüfen</span><br>Kontaktmöglichkeiten, Telefonnummer, E-Mail-Adresse, Öffnungszeiten und Anfahrtsinformationen praktisch testen.</li>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>HTTPS, Weiterleitungen, Fehlerseiten und die wichtigsten Browser-Ansichten technisch kontrollieren, soweit die nötigen Testmöglichkeiten vorhanden sind.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Hosting- und Domainzugänge sowie Rechnungs- und Vertragsfragen beim jeweiligen Anbieter verwalten.</li>
+            <li><span class="task-tag task-ai">KI / technische Umsetzung</span><br>Vor dem Umschalten eine Sicherung der bisherigen Website vorbereiten und nach Veröffentlichung die wichtigsten Funktionen erneut testen.</li>
+          </ul>
+        </article>
+
+        <article class="check-card full">
+          <h3>5. Persönliche Aufgaben und endgültige Freigabe</h3>
+          <ul>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Alle Unternehmensdaten, Leistungsbeschreibungen, Preise oder sonstigen konkreten Angaben auf Richtigkeit prüfen.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Impressum, Datenschutzerklärung, Bildrechte und gegebenenfalls erforderliche Einwilligungen final freigeben. Bei rechtlichen Zweifeln eine qualifizierte Beratung einholen.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Google-Unternehmensprofil und Search Console mit einem eigenen Unternehmenskonto verwalten und Zugriffsrechte sicher aufbewahren.</li>
+            <li><span class="task-tag task-together">Gemeinsam prüfen</span><br>Die ausgewählte Version (V3 oder V4) endgültig festlegen, sämtliche offenen Punkte durchgehen und die fertige Website auf Handy und Computer abnehmen.</li>
+            <li><span class="task-tag task-owner">Inhaber / manuell</span><br>Den endgültigen Livegang ausdrücklich genehmigen. Erst danach wird die bisherige Website ersetzt und die neue Seite für Suchmaschinen freigegeben.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="task-note"><strong>Wichtige Einordnung:</strong> Die Kennzeichnung „KI / technische Umsetzung“ bedeutet, dass ich die Aufgabe vorbereiten, programmieren oder technisch kontrollieren kann – nicht, dass ich rechtliche Verantwortung übernehme oder ohne Zugänge und Freigaben etwas bei Google, beim Hosting-Anbieter oder bei Behörden erledigen kann. Die rechtliche Vollständigkeit kann ich nicht garantieren. Auch eine technisch korrekte SEO-Umsetzung garantiert keine bestimmte Google-Platzierung.</div>
+      <p class="checklist-foot">Interne Arbeits- und Abnahmeliste für die Website von Krebs Fussbodenbau. Sie ist eine Erinnerungshilfe und ersetzt weder Rechtsberatung noch die persönliche Prüfung und Freigabe durch den Firmeninhaber.</p>
+    </section>
   </main>
   <footer>Krebs Fussbodenbau GmbH · Interne Website-Vorschau</footer>
 </body>
