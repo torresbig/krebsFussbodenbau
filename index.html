@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#161816">
   <title>Krebs Fussbodenbau | Böden mit Substanz</title>
   <link rel="icon" href="img/logo/krebs_gruen.png">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=10">
   <style>
     /* Farbfolge nach dem Rubriken-Umzug anpassen (nur index.html, Override auf style.css):
        Hero bleibt dunkles Cover (Anker). Danach streng abwechselnd hell/dunkel,
@@ -50,7 +50,9 @@
     #referenzen .gallery-more{background:#e6e6df;color:#292b25}
     #referenzen .gallery-more:hover{background:var(--accent);color:#fff}
   </style>
-    <script src="site.js?v=8" defer></script>
+    <script src="site.js?v=9" defer></script>
+    <script src="legal.js?v=2" defer></script>
+<script src="showroom.js?v=1" defer></script>
   <noscript><style>#request-form{display:none}.gallery-item{pointer-events:none}</style></noscript>
 </head>
 <body>
@@ -198,11 +200,44 @@
     </section>
   </main>
   <footer class="footer section-dark">
-    <div class="wrap footer-grid"><div><a class="brand" href="#start"><span><strong>KREBS</strong><small>FUSSBODENBAU GmbH</small></span><img src="img/logo/krebs_gruen.png" alt="" width="58" height="54"></a><p>Estrich & Bodenbeläge in Rheinböllen.<br>Aus Rheinböllen für die Region.</p></div><div><h2>Entdecken</h2><a href="#leistungen">Leistungen</a><a href="#ueber-uns">Über uns</a><a href="#referenzen">Projekte</a><a href="#einzugsgebiet">Einzugsgebiet</a><a href="#kontakt">Kontakt</a></div><div><h2>Kontakt</h2><a href="tel:067643646">06764 – 3646</a><a href="mailto:info@krebs-fussbodenbau.de">info@krebs-fussbodenbau.de</a><p>Am Fischlerbach 29<br>55494 Rheinböllen</p></div><div><h2>Rechtliches</h2><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></div></div>
+    <div class="wrap footer-grid"><div><a class="brand" href="#start"><span><strong>KREBS</strong><small>FUSSBODENBAU GmbH</small></span><img src="img/logo/krebs_gruen.png" alt="" width="58" height="54"></a><p>Estrich & Bodenbeläge in Rheinböllen.<br>Aus Rheinböllen für die Region.</p></div><div><h2>Entdecken</h2><a href="#leistungen">Leistungen</a><a href="#ueber-uns">Über uns</a><a href="#referenzen">Projekte</a><a href="#einzugsgebiet">Einzugsgebiet</a><a href="#kontakt">Kontakt</a><a href="#ausstellung" data-showroom>Ausstellung</a></div><div><h2>Kontakt</h2><a href="tel:067643646">06764 – 3646</a><a href="mailto:info@krebs-fussbodenbau.de">info@krebs-fussbodenbau.de</a><p>Am Fischlerbach 29<br>55494 Rheinböllen</p></div><div><h2>Rechtliches</h2><a href="impressum.html" data-legal="Impressum">Impressum</a><a href="datenschutz.html" data-legal="Datenschutz">Datenschutz</a></div></div>
     <div class="wrap footer-bottom">© Krebs Fussbodenbau GmbH <span>MIT SORGFALT GEMACHT.</span></div>
   </footer>
-  <section class="legal section-dark" id="impressum"><div class="wrap"><h2>Impressum</h2><p>Krebs Fussbodenbau GmbH<br>Am Fischlerbach 29<br>55494 Rheinböllen<br>Telefon: 06764 – 3646<br>E-Mail: info@krebs-fussbodenbau.de</p><p>Vertretungsberechtigter Geschäftsführer: [Name]<br>Umsatzsteuer-ID: [DE xxx]</p><p><em>Hinweis: Die Angaben müssen vervollständigt und an die aktuelle Situation angepasst werden.</em></p></div></section>
-  <section class="legal section-dark" id="datenschutz"><div class="wrap"><h2>Datenschutz</h2><p>Verantwortliche Stelle: Krebs Fussbodenbau GmbH, Am Fischlerbach 29, 55494 Rheinböllen.</p><p><em>Hinweis: Die Datenschutzerklärung muss vervollständigt und an die aktuelle Situation angepasst werden. Wir empfehlen die Prüfung durch eine Rechtsberatung oder Datenschutzfachkraft.</em></p></div></section>
+  <dialog class="legal-dialog" aria-label="Rechtliche Hinweise">
+    <div class="legal-dialog-bar">
+      <h2 class="legal-dialog-title">Rechtliches</h2>
+      <button class="legal-dialog-close" type="button" aria-label="Schließen">×</button>
+    </div>
+    <div class="legal-dialog-body"></div>
+    <div class="legal-dialog-foot">
+      <a class="legal-dialog-page" href="datenschutz.html" target="_blank" rel="noopener">Vollständige Seite öffnen ↗</a>
+    </div>
+  </dialog>
+
+  <dialog class="showroom-dialog" aria-label="Ausstellung Krebs Fussbodenbau">
+    <div class="showroom-dialog-bar">
+      <h2 class="showroom-dialog-title">Ausstellung</h2>
+      <button class="showroom-dialog-close" type="button" aria-label="Schließen">×</button>
+    </div>
+    <div class="showroom-dialog-body">
+      <img src="img/new/optimized/ausstellung-placeholder.jpg" alt="Ausstellung Krebs Fussbodenbau – Bodenmuster live erleben">
+      <div class="showroom-dialog-copy">
+        <h3>Boden live erleben.</h3>
+        <p>In unserer Ausstellung in Rheinböllen liegen Muster von Parkett, Vinyl, Designboden, Microzement, Teppich und vielen weiteren Belägen aus. Kommen Sie vorbei, fühlen Sie die Oberflächen, vergleichen Sie Farben im Tageslicht.</p>
+        <ul class="showroom-facts">
+          <li>Täglich bis 13 Uhr geöffnet</li>
+          <li>Nach Terminvereinbarung auch außerhalb der Öffnungszeiten</li>
+          <li>Kostenfreie Parkplätze direkt vor der Tür</li>
+          <li>Muster zum Mitnehmen nach Absprache möglich</li>
+        </ul>
+        <a class="button button-accent" href="https://maps.google.de/maps?q=Am+Fischlerbach+29,+55494+Rheinb%C3%B6llen" target="_blank" rel="noopener noreferrer">Route planen <span aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <div class="showroom-dialog-foot">
+      <a class="showroom-dialog-page" href="#" target="_blank" rel="noopener">Vollständige Seite öffnen ↗</a>
+    </div>
+  </dialog>
+
   <a class="mobile-contact" href="#kontakt">Projekt anfragen <span aria-hidden="true"></span></a>
 
 <script>
