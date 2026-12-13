@@ -14,8 +14,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .site-header{position:absolute;inset:0 0 auto;z-index:20;color:#fff}
 .header-inner{height:104px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid #ffffff36}
 .brand{display:inline-flex;align-items:center;gap:10px;line-height:1;color:#fff;flex-shrink:0}
-.brand strong{display:block;font-size:27px;letter-spacing:.14em;font-weight:700}
-.brand small{display:block;font-size:9px;letter-spacing:.11em;font-weight:700;margin-top:6px}
+.brand strong{display:block;font-size:27px;letter-spacing:.14em;font-weight:700;text-align:right}
+.brand small{display:block;font-size:9px;letter-spacing:.11em;font-weight:700;margin-top:0;text-align:right}
 .brand img{width:47px;height:44px;object-fit:contain}
 .navigation{display:flex;align-items:center;gap:clamp(20px,2.4vw,36px);font-size:13px;font-weight:700}
 .navigation>a:not(.nav-cta){color:#e5e5e1;transition:color .2s}
