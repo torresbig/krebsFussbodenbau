@@ -36,7 +36,7 @@
 
   document.addEventListener('click', function (event) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    var link = event.target.closest('[data-showroom]');
+    var link = event.target.closest('a[data-showroom]');
     if (!link) return;
     event.preventDefault();
     openShowroom(link);
