@@ -384,3 +384,16 @@ dialog.showroom-dialog::backdrop{background:#101210e0}
 }
 
 .contact-main-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:start}
+
+/* MOBIL-FIX: Kontaktinformationen und Formular untereinander.
+   Diese Regel steht bewusst NACH der Desktop-Grid-Regel, damit sie auf
+   kleinen Displays nicht durch die spätere Zweispalten-Definition überschrieben wird. */
+@media (max-width: 700px) {
+  .contact-main-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 50px;
+  }
+  .contact-main-row > * {
+    min-width: 0;
+  }
+}
