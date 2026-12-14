@@ -75,7 +75,7 @@
     #referenzen .gallery-more{background:#e6e6df;color:#292b25}
     #referenzen .gallery-more:hover{background:var(--accent);color:#fff}
     .hero-tagline{margin:18px 0 0;color:#e5e5e1;font-size:clamp(16px,1.8vw,22px);font-weight:700;letter-spacing:.01em}\n    .showroom-note{margin-top:14px;line-height:1.6}\n    .showroom-note strong{color:#f4f4ef}\n  </style>
-    <script src="site.js?v=9" defer></script>
+    <script src="site.js?v=10" defer></script>
     <script src="legal.js?v=2" defer></script>
 <script src="showroom.js?v=1" defer></script>
   <noscript><style>#request-form{display:none}.gallery-item{pointer-events:none}</style></noscript>
@@ -422,43 +422,7 @@
 </script>
 
 
-<script>
-/**
- * Hält die aktuelle Seitenposition beim Öffnen und Schließen der Galerie fest.
- * Das native Dialogfenster kann beim Wiederherstellen des Fokus auf das
- * angeklickte Galeriebild scrollen; deshalb wird die Position danach korrigiert.
- */
-(function () {
-  var gallery = document.querySelector('.gallery');
-  var lightbox = document.querySelector('.lightbox');
-  if (!gallery || !lightbox) return;
 
-  var galleryScrollPosition = 0;
-
-  function restoreGalleryScroll() {
-    window.requestAnimationFrame(function () {
-      document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo(0, galleryScrollPosition);
-      window.requestAnimationFrame(function () {
-        document.documentElement.style.removeProperty('scroll-behavior');
-        window.scrollTo(0, galleryScrollPosition);
-      });
-    });
-  }
-
-  /* Capture läuft vor dem Öffnen in site.js und merkt die tatsächliche Position. */
-  gallery.addEventListener('click', function (event) {
-    if (event.target.closest('.gallery-item')) {
-      galleryScrollPosition = window.scrollY;
-      window.requestAnimationFrame(function () {
-        if (lightbox.open) restoreGalleryScroll();
-      });
-    }
-  }, true);
-
-  lightbox.addEventListener('close', restoreGalleryScroll);
-})();
-</script>
 
 </body>
 </html>
