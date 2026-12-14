@@ -289,3 +289,11 @@ main > section[data-skin] .showroom-note strong{color:var(--skin-fg)}
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Leistungen: Die beiden textbasierten Karten auf Mobilgeraeten ohne
+   dekorativen Icon-Kreis darstellen und den Text linksbuendig ausrichten.
+   Die Desktop-Darstellung bleibt unveraendert. */
+@media(max-width:600px){
+  .service-small .service-icon{display:none}
+  .service-small{gap:0}
+}
