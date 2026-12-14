@@ -127,7 +127,7 @@ h1 span{color:#d2d3cc}
 .stage-frame figcaption span{font-size:clamp(38px,5vw,70px);font-weight:700;letter-spacing:-.05em;line-height:1}
 .stage-frame figcaption em{font-style:normal;font-size:11px;line-height:1.4;color:#f2eee5}
 .stage-guide{display:none}
-.motion .process.section-dark{height:380vh}
+.motion .process.section-dark{height:500vh}
 .motion .process-pin{position:sticky;top:0;display:flex;align-items:center;height:100vh;height:100svh;padding:0;overflow:hidden}
 .motion .process-layout{width:min(100% - 80px,1320px);align-items:center}
 .motion .process-step{opacity:.4}
@@ -200,7 +200,7 @@ fieldset>p{color:#72766e;font-size:14px;margin:12px 0 24px}
   .about-picture{height:500px}
   .values{grid-template-columns:repeat(2,1fr)}
   .process-layout{grid-template-columns:minmax(0,1fr);gap:28px}
-  .motion .process.section-dark{height:340vh}
+  .motion .process.section-dark{height:450vh}
   .motion .process-layout{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:14px;width:calc(100% - 36px);height:100%;padding:26px 0 76px}
   .motion .process-copy{display:contents}
   .motion .process-copy .eyebrow{order:1;margin:0}
