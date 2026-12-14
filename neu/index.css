@@ -280,3 +280,12 @@ main > section[data-skin] .showroom-note strong{color:var(--skin-fg)}
 @media(max-width:600px){
   main > section[data-skin]{padding:78px 0}
 }
+
+
+/* Kontaktbereich: Auf Smartphones Kontaktinformationen und Formular untereinander.
+   Die Desktop-Zweispaltenansicht bleibt unverändert. */
+@media (max-width: 600px) {
+  .contact-main-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
