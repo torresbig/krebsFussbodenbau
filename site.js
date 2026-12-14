@@ -140,12 +140,40 @@ function moveGalleryImage(direction) {
   showGalleryImage(activeGalleryIndex + direction);
 }
 
+/* Seitenposition sichern, bevor der native Dialog den Fokus übernimmt. */
+let galleryScrollX = 0;
+let galleryScrollY = 0;
+
+/**
+ * Stellt die Seitenposition ohne Smooth-Scroll-Animation wieder her.
+ * preventScroll beim Fokussieren verhindert zusätzliche Browser-Sprünge.
+ */
+function restoreGalleryScroll() {
+  const root = document.documentElement;
+  root.style.setProperty('scroll-behavior', 'auto', 'important');
+  window.scrollTo(galleryScrollX, galleryScrollY);
+  requestAnimationFrame(() => {
+    window.scrollTo(galleryScrollX, galleryScrollY);
+    requestAnimationFrame(() => {
+      root.style.removeProperty('scroll-behavior');
+      window.scrollTo(galleryScrollX, galleryScrollY);
+    });
+  });
+}
+
 gallery.addEventListener('click', (event) => {
   const button = event.target.closest('.gallery-item');
   if (!button) return;
+
+  /* Vor dem Öffnen sichern – nicht erst nach der Fokusverschiebung. */
+  galleryScrollX = window.scrollX;
+  galleryScrollY = window.scrollY;
+
   const items = [...gallery.querySelectorAll('.gallery-item')];
   showGalleryImage(items.indexOf(button));
   lightbox.showModal();
+  lightbox.focus({ preventScroll: true });
+  restoreGalleryScroll();
 });
 lightbox.querySelector('.lightbox-prev').addEventListener('click', () => moveGalleryImage(-1));
 lightbox.querySelector('.lightbox-next').addEventListener('click', () => moveGalleryImage(1));
@@ -179,6 +207,8 @@ lightbox.addEventListener('touchend', (event) => {
 lightbox.addEventListener('close', () => {
   lightboxImage.removeAttribute('src');
   activeGalleryIndex = 0;
+  /* Auch beim Schließen darf die Fokus-Rückgabe nicht nach oben springen. */
+  restoreGalleryScroll();
 });
 
 const form = document.getElementById('request-form');
