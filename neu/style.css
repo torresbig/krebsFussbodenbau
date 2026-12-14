@@ -302,6 +302,24 @@ dialog.legal-dialog::backdrop{background:#101210e0}
 .legal-dialog-page{color:#c9b991;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .legal-dialog-page:hover{color:#e5d3a8}
 
+/* --- Downloads --- */
+.download-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.download-group h2 { border-bottom: 2px solid var(--accent); padding-bottom: 0.5rem; margin-bottom: 1rem !important; font-size: 1.25rem !important; color: var(--ink) !important; }
+.download-list { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+.download-list li { margin-bottom: 0.75rem !important; padding-left: 0 !important; }
+.download-item { display: flex; align-items: flex-start; gap: 0.75rem; text-decoration: none !important; color: inherit !important; transition: color 0.2s; }
+.download-item:hover { color: var(--accent) !important; }
+.download-item svg { flex-shrink: 0; width: 20px; height: 20px; margin-top: 0.2rem; fill: currentColor; }
+.download-item span { line-height: 1.4; font-size: 14px; font-weight: 700; }
+.download-item small { display: block; opacity: 0.6; font-size: 11px; font-weight: 400; text-transform: uppercase; margin-top: 2px; }
+
+/* Anpassung im Dialog */
+.legal-dialog-body .download-grid { grid-template-columns: 1fr; gap: 1rem; }
+.legal-dialog-body .download-group h2 { font-size: 16px !important; color: #f4f4ef !important; border-bottom-color: #ffffff40; }
+.legal-dialog-body .download-item { color: #c3c6bc !important; }
+.legal-dialog-body .download-item:hover { color: #fff !important; }
+
+
 /* --- Rechtstexte auf kleinen Screens --- */
 @media(max-width:600px){
   .contact-grid{display:flex;flex-direction:column;gap:50px}
