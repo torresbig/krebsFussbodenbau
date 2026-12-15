@@ -69,7 +69,7 @@ h1 span{color:#d2d3cc}
 .text-link{display:inline-flex;gap:30px;font-weight:700;font-size:12px;margin-top:15px;padding-bottom:5px;border-bottom:1px solid var(--accent)}
 .text-link span{color:var(--accent)}
 .service-small{grid-column:span 2;display:flex;gap:24px;background:#e6e6df;border-radius:var(--radius);padding:32px}
-.service-icon{width:42px;height:42px;display:grid;place-items:center;flex-shrink:0;background:#fff;border-radius:50%;color:var(--accent);font-size:20px}
+.service-icon{display:none}
 .about-grid{display:grid;grid-template-columns:1fr .85fr;gap:clamp(50px,10vw,150px);align-items:center}
 .about-picture{position:relative;height:580px;border-radius:var(--radius);overflow:hidden}
 .about-picture img{width:100%;height:100%;object-fit:cover}
