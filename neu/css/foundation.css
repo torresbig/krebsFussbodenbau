@@ -1,0 +1,50 @@
+/* ============================================================
+   FOUNDATION — globale Variablen und HTML-Grundregeln
+   ============================================================ */
+:root {
+  --dark:#292d26;
+  --dark-soft:#353a32;
+  --light:#f3f0e9;
+  --ink:#292b25;
+  --muted:#707267;
+  --accent:#64765a;
+  --accent-hover:#78866b;
+  --brass:#ad956b;
+  --line:#d5d2c8;
+  --radius:16px
+}
+* {
+  box-sizing:border-box
+}
+[hidden] {
+  display:none!important
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px
+}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:var(--light);
+  line-height:1.55
+}
+img {
+  display:block;
+  max-width:100%
+}
+a {
+  color:inherit;
+  text-decoration:none
+}
+button,input,textarea {
+  font:inherit
+}
+button {
+  cursor:pointer
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible {
+  outline:3px solid var(--brass);
+  outline-offset:3px
+}
