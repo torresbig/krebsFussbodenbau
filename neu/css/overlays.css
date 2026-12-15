@@ -1,0 +1,300 @@
+/* ============================================================
+   OVERLAYS — Dialoge, Showroom und ergänzende Kontaktregeln
+   ============================================================ */
+/* ============================================================================
+   AUSSTELLUNG — Highlight-Band + Overlay-Dialog
+   ========================================================================== */
+/* --- Highlight-Band im Kontakt (prominent, vor Formular) --- */
+.showroom-highlight {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  margin-top:40px;
+  border-radius:var(--radius);
+  overflow:hidden;
+  border:1px solid var(--skin-line);
+  background:var(--skin-card-alt)
+}
+.showroom-highlight-image {
+  position:relative;
+  min-height:340px
+}
+.showroom-highlight-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+.showroom-highlight-copy {
+  padding:clamp(32px,5vw,56px) clamp(28px,4vw,48px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:16px
+}
+.showroom-highlight-copy .eyebrow {
+  margin:0 0 12px;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.2em;
+  color:var(--accent)
+}
+.showroom-highlight-copy h2 {
+  margin:0;
+  font-size:clamp(24px,3vw,36px);
+  line-height:1.15;
+  color:var(--skin-fg)
+}
+.showroom-highlight-copy p {
+  margin:0;
+  color:var(--skin-muted);
+  font-size:clamp(14px,1.6vw,16px);
+  line-height:1.7
+}
+.showroom-highlight-facts {
+  display:grid;
+  gap:10px;
+  margin:8px 0 0;
+  padding:0;
+  list-style:none
+}
+.showroom-highlight-facts li {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  color:var(--skin-muted);
+  font-size:14px;
+  line-height:1.6
+}
+.showroom-highlight-facts li span {
+  flex:0 0 20px;
+  width:20px;
+  height:20px;
+  display:grid;
+  place-items:center;
+  background:var(--accent);
+  color:#fff;
+  border-radius:50%;
+  font-size:10px;
+  font-weight:700
+}
+.showroom-highlight-copy .button-accent {
+  width:max-content;
+  margin-top:8px
+}
+@media(max-width:900px) {
+  .showroom-highlight {
+    grid-template-columns:1fr
+  }
+  .showroom-highlight-image {
+    min-height:260px
+  }
+  .showroom-highlight-copy {
+    padding:28px 22px 32px
+  }
+}
+@media(max-width:600px) {
+  .contact-grid {
+    display:flex;
+    flex-direction:column;
+    gap:50px
+  }
+  .showroom-highlight-image {
+    min-height:220px
+  }
+  .showroom-highlight-copy {
+    padding:22px 18px 28px
+  }
+  .showroom-highlight-copy h2 {
+    font-size:24px
+  }
+}
+/* --- Overlay Dialog (Single-Column: Bild oben, Text unten) --- */
+dialog.showroom-dialog {
+  width:min(94vw,720px);
+  max-width:94vw;
+  padding:0;
+  border:1px solid #ffffff2e;
+  border-radius:10px;
+  background:var(--dark);
+  color:#c3c6bc;
+  box-shadow:0 30px 90px #00000073;
+  overflow:hidden
+}
+dialog.showroom-dialog::backdrop {
+  background:#101210e0
+}
+.showroom-dialog-bar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:16px 22px;
+  border-bottom:1px solid #ffffff24
+}
+.showroom-dialog-bar h2 {
+  margin:0;
+  font-size:22px;
+  letter-spacing:-.02em;
+  color:#f4f4ef
+}
+.showroom-dialog-close {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  border:1px solid #ffffff3d;
+  border-radius:8px;
+  background:transparent;
+  color:#f4f4ef;
+  font-size:24px;
+  line-height:1
+}
+.showroom-dialog-close:hover {
+  background:#ffffff14
+}
+.showroom-dialog-body {
+  display:flex;
+  flex-direction:column;
+  max-height:80vh;
+  overflow:hidden
+}
+.showroom-dialog-image {
+  flex:0 0 auto;
+  width:100%;
+  max-height:40vh;
+  overflow:hidden
+}
+.showroom-dialog-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  aspect-ratio:4/3
+}
+.showroom-dialog-copy {
+  padding:clamp(24px,4vw,36px) clamp(24px,4vw,40px);
+  overflow-y:auto;
+  flex:1;
+  display:flex;
+  flex-direction:column
+}
+.showroom-dialog-copy h2 {
+  margin:0 0 12px;
+  font-size:clamp(22px,2.6vw,28px);
+  color:#f4f4ef;
+  line-height:1.2
+}
+.showroom-dialog-copy p {
+  margin:0 0 20px;
+  color:#c3c6bc;
+  line-height:1.7;
+  font-size:15px
+}
+.showroom-dialog-facts {
+  display:grid;
+  gap:12px;
+  margin:0 0 24px;
+  padding:0;
+  list-style:none
+}
+.showroom-dialog-facts li {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  color:#c3c6bc;
+  font-size:14.5px;
+  line-height:1.6
+}
+.showroom-dialog-facts li span {
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  background:#c9b991;
+  color:#191d15;
+  border-radius:50%;
+  font-size:10.5px;
+  font-weight:700
+}
+.showroom-dialog-copy .button-accent {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  width:max-content
+}
+.showroom-dialog-foot {
+  display:flex;
+  justify-content:flex-end;
+  padding:13px 22px 17px;
+  border-top:1px solid #ffffff24
+}
+.showroom-dialog-page {
+  color:#c9b991;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase
+}
+.showroom-dialog-page:hover {
+  color:#e5d3a8
+}
+/* Desktop: Footer-Link im Dialog ausblenden (Overlay ist die "vollständige" Ansicht) */
+@media(min-width:701px) {
+  .showroom-dialog-foot {
+    display:none
+  }
+}
+/* Mobile: Dialog fullscreen, Bild über Text gestapelt */
+@media(max-width:700px) {
+  dialog.showroom-dialog {
+    width:100vw;
+    max-width:100vw;
+    height:100dvh;
+    max-height:100dvh;
+    border:0;
+    border-radius:0
+  }
+  .showroom-dialog-body {
+    max-height:100dvh
+  }
+  .showroom-dialog-image {
+    max-height:35vh;
+    min-height:200px
+  }
+  .showroom-dialog-copy {
+    padding:20px 18px 24px;
+    max-height:calc(100dvh - 200px)
+  }
+  .showroom-dialog-copy h2 {
+    font-size:22px
+  }
+  .showroom-dialog-copy .button-accent {
+    width:100%;
+    justify-content:center
+  }
+  .showroom-dialog-foot {
+    display:flex
+  }
+  /* auf Mobile wieder anzeigen */
+}
+.contact-main-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:clamp(40px,6vw,100px);
+  align-items:start
+}
+/* MOBIL-FIX: Kontaktinformationen und Formular untereinander.
+   Diese Regel steht bewusst NACH der Desktop-Grid-Regel, damit sie auf
+   kleinen Displays nicht durch die spätere Zweispalten-Definition überschrieben wird. */
+@media (max-width: 700px)  {
+  .contact-main-row  {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 50px;
+  }
+  .contact-main-row > *  {
+    min-width: 0;
+  }
+}
