@@ -1,3 +1,7 @@
+/* ============================================================
+   1. HAUPTNAVIGATION
+   Öffnen und Schließen des mobilen Navigationsmenüs.
+   ============================================================ */
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.navigation');
 
@@ -15,6 +19,10 @@ navigation.addEventListener('click', (event) => {
   }
 });
 
+/* ============================================================
+   2. SCROLL- UND ABLAUFANIMATIONEN
+   Hero-Parallax, Ablauf-Inszenierung und Reduced-Motion-Verhalten.
+   ============================================================ */
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const heroImage = document.querySelector('.hero-image');
 const processSection = document.getElementById('ablauf');
@@ -70,6 +78,10 @@ window.addEventListener('resize', scheduleScrollMotion);
 motionPreference.addEventListener('change', syncMotionPreference);
 syncMotionPreference();
 
+/* ============================================================
+   3. SCROLL-REVEALS
+   Elemente beim Erreichen des sichtbaren Bereichs einblenden.
+   ============================================================ */
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('js');
   const observer = new IntersectionObserver((entries) => {
@@ -83,6 +95,10 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
 }
 
+/* ============================================================
+   4. BILDERGALERIE UND LIGHTBOX
+   Vorschau, Nachladen weiterer Bilder und vollständige Navigation.
+   ============================================================ */
 const lightbox = document.querySelector('.lightbox');
 const lightboxImage = lightbox.querySelector('img');
 const gallery = document.querySelector('.gallery');
@@ -213,6 +229,10 @@ lightbox.addEventListener('close', () => {
   activeGalleryIndex = 0;
 });
 
+/* ============================================================
+   5. PROJEKTANFRAGE / MEHRSTUFIGES FORMULAR
+   Validierung, Schrittwechsel, Zusammenfassung und E-Mail-Aufruf.
+   ============================================================ */
 const form = document.getElementById('request-form');
 const formSteps = [...form.querySelectorAll('.form-step')];
 const backButton = document.getElementById('form-back');
@@ -227,6 +247,7 @@ const fields = [
   ['name', 'Name'], ['telefon', 'Telefon'], ['email', 'E-Mail'], ['nachricht', 'Nachricht']
 ];
 
+/** Erstellt aus den Formularwerten eine lesbare Zusammenfassung. */
 function updateSummary() {
   const data = new FormData(form);
   summary.replaceChildren();
@@ -241,6 +262,7 @@ function updateSummary() {
   });
 }
 
+/** Zeigt den gewählten Formularschritt und aktualisiert Fortschritt/Navigation. */
 function showStep(index) {
   currentStep = index;
   formSteps.forEach((step, stepIndex) => { step.hidden = stepIndex !== index; });
@@ -252,6 +274,7 @@ function showStep(index) {
   if (index === formSteps.length - 1) updateSummary();
 }
 
+/** Prüft den aktuellen Schritt und wechselt nur bei gültigen Eingaben weiter. */
 function nextStep() {
   const invalid = [...formSteps[currentStep].querySelectorAll('input, textarea')].find((field) => !field.checkValidity());
   if (invalid) {
