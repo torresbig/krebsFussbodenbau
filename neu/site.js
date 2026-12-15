@@ -124,12 +124,37 @@ moreButton.addEventListener('click', () => {
 let activeGalleryIndex = 0;
 
 /**
+ * Liefert die vollständige Galerie-Reihenfolge.
+ * Solange die zusätzlichen Bilder noch nicht in der Seitenübersicht geladen
+ * wurden, werden sie hier nur als Datenobjekte für die Lightbox ergänzt.
+ * Dadurch bleibt die Vorschau unverändert auf vier Bilder begrenzt.
+ */
+function getGalleryItems() {
+  const visibleItems = [...gallery.querySelectorAll('.gallery-item')];
+
+  // Ist „Weitere Bilder ansehen“ noch verfügbar, sind die Zusatzbilder
+  // nur für die Lightbox vorhanden und noch nicht Teil der Seitenübersicht.
+  if (!moreButton.hidden) {
+    const hiddenItems = morePhotos.map((photo, index) => ({
+      dataset: {
+        image: `img/new/optimized/${photo}.jpg`,
+        alt: `Einblick in ein Bodenprojekt, Foto ${index + 5}`
+      }
+    }));
+    return [...visibleItems, ...hiddenItems];
+  }
+
+  // Nach dem Nachladen stehen alle Bilder bereits als Galerie-Elemente im DOM.
+  return visibleItems;
+}
+
+/**
  * Öffnet ein Galeriebild und aktualisiert Bildunterschrift sowie Positionsanzeige.
- * Die Bildliste wird bei jedem Wechsel neu aus der Galerie gelesen, damit auch
- * nachgeladene Bilder über „Weitere Bilder ansehen“ berücksichtigt werden.
+ * Die Lightbox verwendet immer die vollständige Galerie – auch bevor zusätzliche
+ * Bilder in der Seitenübersicht nachgeladen wurden.
  */
 function showGalleryImage(index) {
-  const items = [...gallery.querySelectorAll('.gallery-item')];
+  const items = getGalleryItems();
   if (!items.length) return;
   activeGalleryIndex = (index + items.length) % items.length;
   const item = items[activeGalleryIndex];
@@ -139,9 +164,9 @@ function showGalleryImage(index) {
   lightbox.querySelector('.lightbox-counter').textContent = `${activeGalleryIndex + 1} / ${items.length}`;
 }
 
-/** Wechselt innerhalb der Galerie zum vorherigen oder nächsten Bild. */
+/** Wechselt innerhalb der vollständigen Galerie zum vorherigen oder nächsten Bild. */
 function moveGalleryImage(direction) {
-  const items = gallery.querySelectorAll('.gallery-item');
+  const items = getGalleryItems();
   if (!items.length) return;
   showGalleryImage(activeGalleryIndex + direction);
 }
@@ -149,8 +174,9 @@ function moveGalleryImage(direction) {
 gallery.addEventListener('click', (event) => {
   const button = event.target.closest('.gallery-item');
   if (!button) return;
-  const items = [...gallery.querySelectorAll('.gallery-item')];
-  showGalleryImage(items.indexOf(button));
+  const items = getGalleryItems();
+  const index = [...gallery.querySelectorAll('.gallery-item')].indexOf(button);
+  showGalleryImage(index);
   lightbox.showModal();
 });
 lightbox.querySelector('.lightbox-prev').addEventListener('click', () => moveGalleryImage(-1));
