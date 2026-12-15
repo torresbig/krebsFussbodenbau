@@ -254,7 +254,7 @@ main > section[data-skin] .showroom-note strong{color:var(--skin-fg)}
 /* --------------------------------------------------------------------------
    11) LIGHTBOX — fix dunkles Dialogfenster (skin-unabhaengig)
    -------------------------------------------------------------------------- */
-.lightbox{width:min(96vw,1240px);max-width:96vw;box-sizing:border-box;position:relative;padding:52px 62px 20px}
+.lightbox{width:min(96vw,1240px);max-width:96vw;box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:52px 62px 20px}
 .lightbox img{display:block;max-width:100%;max-height:76vh;width:auto;height:auto;object-fit:contain}
 .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:56px;border:1px solid #ffffff55;border-radius:8px;background:#30352fe8;color:#fff;font-size:34px;line-height:1;cursor:pointer}
 .lightbox-prev{left:10px}.lightbox-next{right:10px}
