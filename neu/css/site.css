@@ -105,12 +105,12 @@
 }
 .hero-image {
   object-fit:cover;
-  object-position:center 55%;
+  object-position:center 76%; /* KI-ÄNDERUNG: Bildausschnitt weiter nach unten, damit mehr Boden sichtbar ist. */
   translate:0 var(--hero-shift,0px);
   animation:hero-zoom 16s ease-out both
 }
 .hero-shade {
-  background:linear-gradient(90deg,rgba(15,17,15,.92) 0%,rgba(15,17,15,.72) 48%,rgba(15,17,15,.3) 100%),linear-gradient(0deg,rgba(15,17,15,.75),transparent 30%)
+  background:linear-gradient(90deg,rgba(15,17,15,.78) 0%,rgba(15,17,15,.52) 48%,rgba(15,17,15,.2) 100%),linear-gradient(0deg,rgba(15,17,15,.5),transparent 30%); /* KI-ÄNDERUNG: Hero-Overlay aufgehellt, Bild und Boden bleiben besser sichtbar. */
 }
 .hero-content {
   position:relative;
@@ -1248,10 +1248,10 @@ fieldset>p {
     align-items:center
   }
   .hero-image {
-    object-position:58% center
+    object-position:58% 76% /* KI-ÄNDERUNG: Auch mobil den Bildausschnitt nach unten verschieben. */
   }
   .hero-shade {
-    background:linear-gradient(90deg,#101210e8,#1012108a),linear-gradient(0deg,#101210c9,transparent 35%)
+    background:linear-gradient(90deg,#101210c9,#1012105c),linear-gradient(0deg,#1012108c,transparent 35%) /* KI-ÄNDERUNG: Mobiles Hero-Overlay aufgehellt, Textkontrast bleibt erhalten. */
   }
   .hero-content {
     padding-top:145px;
