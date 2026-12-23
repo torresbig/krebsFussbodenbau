@@ -28,6 +28,12 @@ const heroImage = document.querySelector('.hero-image');
 const processSection = document.getElementById('ablauf');
 const stageFrames = [...document.querySelectorAll('.stage-frame')];
 const processSteps = [...document.querySelectorAll('.process-step')];
+/* KI-ÄNDERUNG: Der vorhandene Fortschrittsbalken dient zusätzlich als Slider.
+   Er steuert dieselbe Scrollposition wie das normale Seitenscrollen, damit
+   Bildwechsel, aktive Beschreibung und Fortschrittsanzeige synchron bleiben. */
+const stageProgress = document.querySelector('.stage-progress');
+let isDraggingStageProgress = false;
+let stageProgressPointerId = null;
 const smoothstep = (edge0, edge1, value) => {
   const x = Math.min(1, Math.max(0, (value - edge0) / (edge1 - edge0)));
   return x * x * (3 - 2 * x);
@@ -46,7 +52,114 @@ function updateStage() {
   const active = Math.round(position);
   processSteps.forEach((step, index) => step.classList.toggle('is-active', index === active));
   processSection.style.setProperty('--stage-progress', progress.toFixed(4));
+
+  // KI-ÄNDERUNG: Den Sliderwert auch bei normalem Scrollen aktuell halten.
+  if (stageProgress) {
+    stageProgress.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+    stageProgress.setAttribute('aria-valuetext', `Schritt ${active + 1} von ${stageFrames.length}`);
+  }
 }
+
+/**
+ * Setzt den Ablauf auf den gewählten Fortschritt.
+ *
+ * Die Zielposition wird aus dem oberen Dokumentabstand des Ablaufbereichs
+ * und dessen bisheriger Scrollstrecke berechnet. Dadurch bleibt die bestehende
+ * Sticky-Animation die einzige Quelle für Bild- und Textwechsel.
+ *
+ * @param {number} progress Gewünschter Fortschritt zwischen 0 und 1.
+ */
+function setStageProgress(progress) {
+  const bounds = processSection.getBoundingClientRect();
+  const travel = Math.max(0, bounds.height - window.innerHeight);
+  const clampedProgress = Math.min(1, Math.max(0, progress));
+  const sectionDocumentTop = bounds.top + window.scrollY;
+
+  window.scrollTo({
+    top: sectionDocumentTop + clampedProgress * travel,
+    behavior: 'auto'
+  });
+}
+
+/**
+ * Berechnet den Fortschritt aus der horizontalen Position auf dem Slider.
+ *
+ * @param {PointerEvent} event Maus- oder Touch-Zeigerereignis.
+ */
+function updateStageProgressFromPointer(event) {
+  const bounds = stageProgress.getBoundingClientRect();
+  if (bounds.width <= 0) return;
+  setStageProgress((event.clientX - bounds.left) / bounds.width);
+}
+
+/* KI-ÄNDERUNG: Maus und Touch bedienen den bestehenden Fortschrittsbalken. */
+if (stageProgress) {
+  stageProgress.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    isDraggingStageProgress = true;
+    stageProgressPointerId = event.pointerId;
+    stageProgress.setPointerCapture(event.pointerId);
+    updateStageProgressFromPointer(event);
+    event.preventDefault();
+  });
+
+  stageProgress.addEventListener('pointermove', (event) => {
+    if (!isDraggingStageProgress || event.pointerId !== stageProgressPointerId) return;
+    updateStageProgressFromPointer(event);
+  });
+
+  const stopStageProgressDrag = (event) => {
+    if (!isDraggingStageProgress || event.pointerId !== stageProgressPointerId) return;
+    isDraggingStageProgress = false;
+    stageProgressPointerId = null;
+    if (stageProgress.hasPointerCapture(event.pointerId)) {
+      stageProgress.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  stageProgress.addEventListener('pointerup', stopStageProgressDrag);
+  stageProgress.addEventListener('pointercancel', stopStageProgressDrag);
+  stageProgress.addEventListener('lostpointercapture', () => {
+    isDraggingStageProgress = false;
+    stageProgressPointerId = null;
+  });
+
+  /* KI-ÄNDERUNG: Tastaturbedienung für barrierefreie Slider-Nutzung. */
+  stageProgress.addEventListener('keydown', (event) => {
+    const currentProgress = Number(stageProgress.getAttribute('aria-valuenow')) / 100;
+    let nextProgress = currentProgress;
+    const smallStep = 1 / Math.max(1, stageFrames.length - 1);
+
+    switch (event.key) {
+      case 'ArrowRight':
+      case 'ArrowUp':
+        nextProgress += 0.01;
+        break;
+      case 'ArrowLeft':
+      case 'ArrowDown':
+        nextProgress -= 0.01;
+        break;
+      case 'PageUp':
+        nextProgress += smallStep;
+        break;
+      case 'PageDown':
+        nextProgress -= smallStep;
+        break;
+      case 'Home':
+        nextProgress = 0;
+        break;
+      case 'End':
+        nextProgress = 1;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    setStageProgress(nextProgress);
+  });
+}
+
 function updateScrollMotion() {
   scrollFrame = null;
   const shift = window.innerWidth > 1000 ? Math.min(window.scrollY * 0.035, 25) : 0;
