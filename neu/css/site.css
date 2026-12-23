@@ -1437,3 +1437,99 @@ fieldset>p {
     transform:none
   }
 }
+
+
+/* KI-ÄNDERUNG: Einheitliche, gut erkennbare Rückmeldung für alle interaktiven Bedienelemente.
+   Die Effekte bleiben bewusst dezent und berücksichtigen auch Touch- und Tastaturbedienung. */
+.button,
+.menu-toggle,
+.gallery-item,
+.lightbox button,
+.legal-dialog-close,
+.contact-details .route-link {
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, filter .18s ease;
+}
+
+.button {
+  justify-content:center;
+  text-align:center;
+  gap:0;
+  position:relative;
+  box-shadow:0 2px 5px #10121018;
+}
+
+.button:hover,
+.contact-details .route-link:hover {
+  box-shadow:0 7px 18px #10121026;
+}
+
+.button:active,
+.menu-toggle:active,
+.gallery-item:active,
+.lightbox button:active,
+.legal-dialog-close:active,
+.contact-details .route-link:active {
+  transform:translateY(1px) scale(.98);
+  box-shadow:0 1px 3px #10121030;
+  filter:brightness(.94);
+}
+
+.button:focus-visible,
+.menu-toggle:focus-visible,
+.gallery-item:focus-visible,
+.lightbox button:focus-visible,
+.legal-dialog-close:focus-visible,
+.contact-details .route-link:focus-visible {
+  outline:3px solid var(--brass);
+  outline-offset:4px;
+}
+
+.menu-toggle,
+.lightbox button,
+.legal-dialog-close {
+  cursor:pointer;
+}
+
+.choices label span {
+  position:relative;
+  justify-content:center;
+  text-align:center;
+  padding:15px 36px;
+  transition:background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  cursor:pointer;
+}
+
+.choices label:hover span {
+  border-color:var(--accent);
+  box-shadow:0 4px 12px #10121012;
+  transform:translateY(-1px);
+}
+
+.choices label:active span {
+  transform:scale(.985);
+}
+
+.choices label b {
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+.choices input:checked+span {
+  box-shadow:0 0 0 2px #64765a20;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .button,
+  .menu-toggle,
+  .gallery-item,
+  .lightbox button,
+  .legal-dialog-close,
+  .contact-details .route-link,
+  .choices label span {
+    transition:none;
+  }
+}
