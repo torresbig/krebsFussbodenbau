@@ -762,10 +762,27 @@ h1 span {
   font-size:20px;
   line-height:1
 }
+/* KI-ÄNDERUNG: Unsichtbare größere Trefferfläche, ohne den sichtbaren Balken
+   dicker zu machen. pan-y lässt das normale vertikale Touch-Scrollen zu. */
 .stage-progress {
+  position:relative;
   height:5px;
   border-radius:5px;
-  background:#ffffff80
+  background:#ffffff80;
+  cursor:ew-resize;
+  touch-action:pan-y;
+  user-select:none;
+  -webkit-user-select:none
+}
+.stage-progress::before {
+  content:"";
+  position:absolute;
+  inset:-15px 0;
+  z-index:1
+}
+.stage-progress:focus-visible {
+  outline:2px solid #fff;
+  outline-offset:8px
 }
 .stage-progress span {
   position:relative;
