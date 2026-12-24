@@ -349,6 +349,7 @@ lightbox.addEventListener('close', () => {
 const form = document.getElementById('request-form');
 const formSteps = [...form.querySelectorAll('.form-step')];
 const backButton = document.getElementById('form-back');
+const nextButton = document.getElementById('form-next');
 const emailButton = document.getElementById('form-email');
 const summary = document.getElementById('summary');
 const objectChoices = document.getElementById('object-choices');
@@ -507,7 +508,13 @@ function showStep(index) {
   currentStep = index;
   formSteps.forEach((step, stepIndex) => { step.hidden = stepIndex !== index; });
   backButton.hidden = index === 0;
-  emailButton.hidden = index !== formSteps.length - 1;
+  // KI-ÄNDERUNG: Nur die beiden Radio-Auswahlschritte springen automatisch
+  // weiter. Detailangaben (Schritt 3) und Kontaktdaten (Schritt 4) benötigen
+  // einen sichtbaren Weiter-Button; auf der Zusammenfassung erscheint E-Mail.
+  const isAutoAdvanceStep = index === 0 || index === 1;
+  const isSummaryStep = index === formSteps.length - 1;
+  nextButton.hidden = isAutoAdvanceStep || isSummaryStep;
+  emailButton.hidden = !isSummaryStep;
   document.getElementById('step-counter').textContent = `SCHRITT ${index + 1} / ${formSteps.length}`;
   document.getElementById('progress-bar').style.width = `${(index + 1) / formSteps.length * 100}%`;
   if (index === formSteps.length - 1) updateSummary();
@@ -530,6 +537,8 @@ function nextStep() {
 
 /** Formularnavigation zurück zum vorherigen Schritt. */
 backButton.addEventListener('click', () => showStep(currentStep - 1));
+/** Formularnavigation aus Eingabe-Schritten mit Validierung. */
+nextButton.addEventListener('click', nextStep);
 /**
  * Wechselt nach einer gültigen Auswahl automatisch zum nächsten Schritt.
  *
