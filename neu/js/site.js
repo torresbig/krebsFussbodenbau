@@ -349,7 +349,6 @@ lightbox.addEventListener('close', () => {
 const form = document.getElementById('request-form');
 const formSteps = [...form.querySelectorAll('.form-step')];
 const backButton = document.getElementById('form-back');
-const nextButton = document.getElementById('form-next');
 const emailButton = document.getElementById('form-email');
 const summary = document.getElementById('summary');
 const objectChoices = document.getElementById('object-choices');
@@ -508,7 +507,6 @@ function showStep(index) {
   currentStep = index;
   formSteps.forEach((step, stepIndex) => { step.hidden = stepIndex !== index; });
   backButton.hidden = index === 0;
-  nextButton.hidden = index === formSteps.length - 1;
   emailButton.hidden = index !== formSteps.length - 1;
   document.getElementById('step-counter').textContent = `SCHRITT ${index + 1} / ${formSteps.length}`;
   document.getElementById('progress-bar').style.width = `${(index + 1) / formSteps.length * 100}%`;
@@ -532,8 +530,24 @@ function nextStep() {
 
 /** Formularnavigation zurück zum vorherigen Schritt. */
 backButton.addEventListener('click', () => showStep(currentStep - 1));
-/** Formularnavigation zum nächsten Schritt inklusive Validierung. */
-nextButton.addEventListener('click', nextStep);
+/**
+ * Wechselt nach einer gültigen Auswahl automatisch zum nächsten Schritt.
+ *
+ * KI-ÄNDERUNG: Die beiden Auswahlstufen benötigen keinen separaten
+ * „Weiter“-Klick mehr. Die Event-Delegation funktioniert auch für die
+ * dynamisch erzeugten Optionen unter „Sonstiges“. Text- und Kontaktfelder
+ * lösen ausdrücklich keinen automatischen Schrittwechsel aus.
+ *
+ * @param {Event} event Änderungsereignis eines Formularfeldes.
+ */
+form.addEventListener('change', (event) => {
+  const field = event.target;
+  if (!(field instanceof HTMLInputElement) || field.type !== 'radio') return;
+
+  const isFirstChoice = currentStep === 0 && field.name === 'bedarf';
+  const isSecondChoice = currentStep === 1 && field.name === 'objekt';
+  if (isFirstChoice || isSecondChoice) nextStep();
+});
 
 /**
  * Öffnet einen vorausgefüllten E-Mail-Entwurf mit den ausgefüllten Angaben.
