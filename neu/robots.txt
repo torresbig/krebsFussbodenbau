@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krebs-fussbodenbau.de/sitemap.xml
