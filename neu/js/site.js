@@ -352,31 +352,159 @@ const backButton = document.getElementById('form-back');
 const nextButton = document.getElementById('form-next');
 const emailButton = document.getElementById('form-email');
 const summary = document.getElementById('summary');
+const objectChoices = document.getElementById('object-choices');
+const detailFields = Object.fromEntries(
+  [...form.querySelectorAll('[data-form-field]')].map((field) => [field.dataset.formField, field])
+);
 let currentStep = 0;
 
-const fields = [
-  ['bedarf', 'Vorhaben'], ['objekt', 'Objekt'], ['leistung', 'Gewünschte Leistung'],
-  ['flaeche', 'Fläche in m²'], ['zeitraum', 'Zeitraum'], ['details', 'Weitere Informationen'],
-  ['name', 'Name'], ['telefon', 'Telefon'], ['email', 'E-Mail'], ['nachricht', 'Nachricht']
+/* KI-ÄNDERUNG: Die Zusatzangaben werden abhängig vom gewählten Anfrageweg
+   aufgebaut. So erscheinen bei Bautrocknung und Geräteverleih keine
+   unpassenden Angaben wie die Wohnfläche. */
+const standardObjectOptions = [
+  ['Neubau', 'Neubau'],
+  ['Sanierung', 'Sanierung'],
+  ['Gewerbe', 'Gewerbe'],
+  ['Privat', 'Privat']
+];
+const otherObjectOptions = [
+  ['Bautrocknung', 'Bautrocknung'],
+  ['Geräteverleih', 'Geräteverleih'],
+  ['Sonstige Anfrage', 'Sonstige Anfrage']
 ];
 
-/** Erstellt aus den Formularwerten eine lesbare Zusammenfassung. */
+/**
+ * Baut die Auswahl im zweiten Schritt passend zur ersten Formularantwort auf.
+ *
+ * Bei Estrich, Bodenbelägen und Komplettprojekten bleibt die bisherige
+ * Objekt-Auswahl erhalten. „Sonstiges“ erhält stattdessen die drei
+ * konkreten Anfragearten Bautrocknung, Geräteverleih und Sonstige Anfrage.
+ * Eine zuvor getroffene Auswahl wird bei einem Wechsel zurückgesetzt.
+ */
+function configureObjectChoices() {
+  const selectedNeed = form.querySelector('input[name="bedarf"]:checked')?.value;
+  const options = selectedNeed === 'Sonstiges' ? otherObjectOptions : standardObjectOptions;
+  objectChoices.replaceChildren();
+
+  options.forEach(([value, label], index) => {
+    const optionLabel = document.createElement('label');
+    const radio = document.createElement('input');
+    const content = document.createElement('span');
+    const indicator = document.createElement('b');
+
+    radio.type = 'radio';
+    radio.name = 'objekt';
+    radio.value = value;
+    radio.required = index === 0;
+    content.append(document.createTextNode(label + ' '), indicator);
+    optionLabel.append(radio, content);
+    objectChoices.append(optionLabel);
+  });
+}
+
+/**
+ * Passt die Detailfelder an den gewählten Anfrageweg an.
+ *
+ * @param {string} requestType Ausgewählte Unterkategorie im zweiten Schritt.
+ * @param {boolean} isOther Oben wurde „Sonstiges“ gewählt.
+ */
+function configureDetailFields(requestType, isOther) {
+  const visibility = {
+    leistung: true,
+    flaeche: true,
+    zeitraum: true,
+    ort: false,
+    details: true
+  };
+
+  const labels = {
+    leistung: 'Gewünschte Leistung',
+    flaeche: 'Ungefähre Fläche in m²',
+    zeitraum: 'Gewünschter Zeitraum',
+    ort: 'Wo wird das Gerät benötigt?',
+    details: 'Weitere Informationen'
+  };
+
+  const placeholders = {
+    leistung: 'z. B. Vinylboden',
+    flaeche: 'z. B. 80',
+    zeitraum: 'z. B. Frühjahr',
+    ort: 'z. B. Ort oder Postleitzahl',
+    details: 'Was sollten wir noch wissen?'
+  };
+
+  if (isOther) {
+    visibility.flaeche = false;
+
+    if (requestType === 'Bautrocknung') {
+      labels.leistung = 'Worum geht es bei der Bautrocknung?';
+      placeholders.leistung = 'Neubautrocknung, Wasserschaden oder Bautrockner mieten';
+    } else if (requestType === 'Geräteverleih') {
+      labels.leistung = 'Welches Gerät benötigen Sie?';
+      placeholders.leistung = 'z. B. Schleifmaschine oder Bautrockner';
+      labels.zeitraum = 'Für welchen Zeitraum benötigen Sie das Gerät?';
+      placeholders.zeitraum = 'z. B. vom 10. bis 14. Mai';
+      visibility.ort = true;
+    } else if (requestType === 'Sonstige Anfrage') {
+      labels.leistung = 'Ihr Anliegen';
+      placeholders.leistung = 'Worum geht es bei Ihrer Anfrage?';
+      labels.zeitraum = 'Gewünschter Zeitraum (optional)';
+    }
+  }
+
+  Object.entries(visibility).forEach(([name, visible]) => {
+    const wrapper = detailFields[name];
+    const input = form.elements.namedItem(name);
+    if (!wrapper || !input) return;
+    wrapper.hidden = !visible;
+    input.disabled = !visible;
+    if (!visible) input.value = '';
+  });
+
+  Object.entries(labels).forEach(([name, label]) => {
+    const wrapper = detailFields[name];
+    const input = form.elements.namedItem(name);
+    if (!wrapper || !input) return;
+    wrapper.firstChild.textContent = label;
+    input.placeholder = placeholders[name];
+  });
+}
+
+/**
+ * Erstellt aus den tatsächlich ausgefüllten Formularwerten eine kompakte
+ * Zusammenfassung. Nicht relevante bzw. ausgeblendete Felder werden ausgelassen.
+ */
 function updateSummary() {
   const data = new FormData(form);
   summary.replaceChildren();
   fields.forEach(([name, label]) => {
+    const valueText = String(data.get(name) || '').trim();
+    if (!valueText) return;
     const row = document.createElement('div');
     const term = document.createElement('dt');
     const value = document.createElement('dd');
     term.textContent = label;
-    value.textContent = data.get(name) || '–';
+    value.textContent = valueText;
     row.append(term, value);
     summary.append(row);
   });
 }
 
-/** Zeigt den gewählten Formularschritt und aktualisiert Fortschritt/Navigation. */
+/**
+ * Zeigt den gewählten Formularschritt und aktualisiert Fortschritt/Navigation.
+ * Vor dem Öffnen des zweiten bzw. dritten Schritts werden die dynamischen
+ * Auswahlmöglichkeiten und Detailfelder passend vorbereitet.
+ *
+ * @param {number} index Index des anzuzeigenden Schritts (0 bis 4).
+ */
 function showStep(index) {
+  if (index === 1) configureObjectChoices();
+  if (index === 2) {
+    const selectedNeed = form.querySelector('input[name="bedarf"]:checked')?.value;
+    const selectedType = form.querySelector('input[name="objekt"]:checked')?.value;
+    configureDetailFields(selectedType, selectedNeed === 'Sonstiges');
+  }
+
   currentStep = index;
   formSteps.forEach((step, stepIndex) => { step.hidden = stepIndex !== index; });
   backButton.hidden = index === 0;
@@ -387,9 +515,14 @@ function showStep(index) {
   if (index === formSteps.length - 1) updateSummary();
 }
 
-/** Prüft den aktuellen Schritt und wechselt nur bei gültigen Eingaben weiter. */
+/**
+ * Prüft den aktuellen Schritt und wechselt nur bei gültigen Eingaben weiter.
+ * Die Auswahl im zweiten Schritt wird bei jedem Aufruf frisch anhand der
+ * ersten Antwort erzeugt; anschließend gelten nur sichtbare Pflichtfelder.
+ */
 function nextStep() {
-  const invalid = [...formSteps[currentStep].querySelectorAll('input, textarea')].find((field) => !field.checkValidity());
+  const invalid = [...formSteps[currentStep].querySelectorAll('input, textarea')]
+    .find((field) => !field.disabled && !field.checkValidity());
   if (invalid) {
     invalid.reportValidity();
     return;
@@ -397,8 +530,18 @@ function nextStep() {
   showStep(currentStep + 1);
 }
 
+/** Formularnavigation zurück zum vorherigen Schritt. */
 backButton.addEventListener('click', () => showStep(currentStep - 1));
+/** Formularnavigation zum nächsten Schritt inklusive Validierung. */
 nextButton.addEventListener('click', nextStep);
+
+/**
+ * Öffnet einen vorausgefüllten E-Mail-Entwurf mit den ausgefüllten Angaben.
+ * Leere oder für den gewählten Anfrageweg deaktivierte Felder werden nicht
+ * als Platzhalter in die E-Mail übernommen.
+ *
+ * @param {SubmitEvent} event Absendeereignis des Formulars.
+ */
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   if (currentStep !== formSteps.length - 1) {
@@ -406,6 +549,20 @@ form.addEventListener('submit', (event) => {
     return;
   }
   const data = new FormData(form);
-  const body = fields.map(([name, label]) => `${label}: ${data.get(name) || '–'}`).join('\r\n');
+  const body = fields
+    .map(([name, label]) => {
+      const value = String(data.get(name) || '').trim();
+      return value ? `${label}: ${value}` : null;
+    })
+    .filter(Boolean)
+    .join('\\r\\n');
   window.location.href = `mailto:info@krebs-fussbodenbau.de?subject=${encodeURIComponent('Projektanfrage über die Webseite')}&body=${encodeURIComponent(body)}`;
 });
+
+/* KI-ÄNDERUNG: Zusätzliche Auswahlfelder für die dynamischen Anfragewege. */
+const fields = [
+  ['bedarf', 'Vorhaben'], ['objekt', 'Anfrageart / Objekt'], ['leistung', 'Gewünschte Leistung'],
+  ['flaeche', 'Fläche in m²'], ['zeitraum', 'Zeitraum'], ['ort', 'Einsatzort'],
+  ['details', 'Weitere Informationen'], ['name', 'Name'], ['telefon', 'Telefon'],
+  ['email', 'E-Mail'], ['nachricht', 'Nachricht']
+];
