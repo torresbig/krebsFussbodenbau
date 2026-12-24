@@ -555,7 +555,7 @@ form.addEventListener('submit', (event) => {
       return value ? `${label}: ${value}` : null;
     })
     .filter(Boolean)
-    .join('\\r\\n');
+    .join('\r\n');
   window.location.href = `mailto:info@krebs-fussbodenbau.de?subject=${encodeURIComponent('Projektanfrage über die Webseite')}&body=${encodeURIComponent(body)}`;
 });
 
